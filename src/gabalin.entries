@@ -1,0 +1,11 @@
+# Puntos de entrada que el trazado NO puede deducir solo.
+0x4010   # INIT, en la cabecera del cartucho
+0x4C62   # el gancho H.KEYI (0xFD9A) de la partida: lo pone 0x53C3
+0x895C   # el gancho H.KEYI (0xFD9A) del final: lo pone 0x8C65
+0x4D0E   # el gancho H.TIMI (0xFD9F): lo pone 0x4DF5
+!tabla 0x6D22 12  # lo que hace cada objeto: jp (hl) en 0x6D21
+!tabla 0x684E 8   # andar en cada una de las ocho direcciones: jp (hl) en 0x684D
+# Codigo al que no llega ninguna instruccion ni tabla (ver las notas): se traza para poder leerlo.
+0x4EDB
+0x5081
+0x50BC

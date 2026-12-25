@@ -1,0 +1,2 @@
+0x0000 0x4010  # en el cartucho no hay codigo aqui: las llamadas a 0x00xx van a la BIOS
+0x9000 0x10000  # graficos y tablas

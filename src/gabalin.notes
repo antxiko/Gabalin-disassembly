@@ -1,0 +1,4065 @@
+# Notas. L nombre, C comentario, B cabecera, D datos, F anchura.
+D 0x0000 0x0600 ret_de_la_bios 0xC9 (`ret`) de punta a punta: si algo llamase aqui a la BIOS con el cartucho puesto en la pagina 0, volveria sin hacer nada. No lo lee nada en las partidas medidas
+D 0x0600 0x0A80 color_letras los colores de las 144 letras 0x70-0xFF del cartel (8 bytes cada una). 0x8DE7 los sube a la VRAM
+F 0x0600 8
+D 0x0A80 0x0F00 dibujo_letras los dibujos de esas 144 letras: katakana desde 0x70, hiragana desde 0x9F, dakuten 0x9D, los trozos de la bola de cristal (0xD0-0xD5) y del martillo (0xD7-0xDA). Los colores de los objetos del panel se sacan con 0x0600 + n
+F 0x0A80 8
+D 0x0F00 0x0F20 carteles_habitacion las 16 habitaciones que tienen cartel (valores de 0xDAF7)
+F 0x0F00 w8
+D 0x0F20 0x0F40 carteles_texto y su cartel
+F 0x0F20 w8
+D 0x0F40 0x1263 carteles los carteles: modo (0 = con las bolas recogidas, 1 = solo texto, 2 = con el martillo), direccion de VRAM, filas, columnas y las letras. Cierran con 0xFF
+F 0x0F40 5,14
+D 0x1263 0x1494 tabla_enemigos que grupos hay en cada habitacion: habitacion (el valor de 0xDAF7) y numero de grupo. 186 fichas y una con 0xFF que la cierra. 0x48AE la copia a 0xE062
+F 0x1263 3
+D 0x1494 0x173A tabla_premios lo que aparece al cumplir algo: habitacion, suceso, objeto y donde. Suceso par = numero del grupo acabado (0 tambien para los puntos secretos). La lee 0x526C
+F 0x1494 6
+D 0x173A 0x173F fin_premios la ficha a cero que la cierra
+D 0x173F 0x17EE tabla_objetos los objetos puestos desde el principio: habitacion + 0x12C, objeto y donde. 0x4899 la copia a 0xDBE4 y ahi se borran los cogidos
+F 0x173F 5
+D 0x17EE 0x1842 letras_objetos las cuatro letras con que se pinta cada objeto, dos por fila; 0 = no se toca
+F 0x17EE 4
+D 0x1842 0x1ED0 relleno_1 0xC9 hasta la voz
+F 0x1842 16
+D 0x1ED0 0x2000 voz el grito al recibir un golpe: un bit por muestra, por el altavoz del teclado (0x8268)
+F 0x1ED0 16
+D 0x2000 0x2560 musicas las seis melodias (tabla en 0x5393), dos voces cada una
+F 0x2000 16
+D 0x2560 0x27C1 relleno_2 0xC9 hasta los restos
+F 0x2560 16
+D 0x27C1 0x2895 restos_rotulos restos: el principio de los rotulos del final, repetido y cortado en "SKEL" por los de verdad. No los lee nada en las partidas medidas
+F 0x27C1 16
+D 0x2895 0x2C9F rotulos_final los rotulos del final: linea, numero de letras y las letras (ASCII + 0x80); 0xFE = pausa; 0xFF = se acabo
+F 0x2895 16
+D 0x2C9F 0x2CA0 suelto_1 un byte entre los rotulos y la animacion
+D 0x2CA0 0x2D00 monstruo_presentacion los tres pasos del que se lleva al chico en la presentacion (4 filas de 5 letras) y los dos del padre con Jimmy, que saludan en el final (0x2CDC y 0x2CEE, 6 filas de 3)
+F 0x2CA0 20
+D 0x2D00 0x3000 nombres_titulo las 32 x 24 letras de la pantalla del titulo
+F 0x2D00 32
+D 0x3000 0x3800 color_titulo los colores de las 256 letras del titulo
+F 0x3000 8
+D 0x3800 0x3FFA dibujo_titulo sus dibujos; el ultimo, el 0xFF, lo tapa en parte la firma
+F 0x3800 8
+D 0x3FFA 0x4000 firma_1 "GOBLIN", al final de la pagina 0
+D 0x4000 0x4010 cabecera "AB", INIT = 0x4010 y ceros
+F 0x4000 2,w1,12
+D 0x41A1 0x4249 marcador las letras de la columna de la derecha: 24 filas de 7 (TOP, SCORE, STAGE, POWER, ITEM, TIME)
+F 0x41A1 7
+D 0x447D 0x44C9 tabla_grupos donde estan los sprites de cada uno de los 38 grupos
+F 0x447D w2
+D 0x451F 0x485B sprites_grupos cada grupo: cuantos sprites; Y, X, dibujo y color de cada uno; 0xD0; y de donde, a que VRAM y cuantos bytes de dibujos se suben
+F 0x451F 16
+D 0x48DC 0x493F valores_iniciales lo que se copia a 0xDAF5: ventana, habitacion de salida, los tres sprites del chico, fuerza 050, reloj 08:00, direccion y la tabla de las ocho direcciones
+F 0x48DC w2,4,4,4,1,2,2,1,w1,8
+D 0x493F 0x4940 ret_suelto_1 un `ret` al que no llega nada
+D 0x5094 0x50AC tonos los periodos de las doce notas de la octava mas baja; las demas, dividiendo entre dos
+F 0x5094 w12
+D 0x523A 0x526C puntos_secretos diez puntos escondidos: habitacion, quien tiene que tocarlo (0 = el chico, otro = un disparo), Y y X
+F 0x523A 5
+D 0x5392 0x5393 ret_suelto_2 el `ret` al que vuelven las tres rutinas de 0x5383
+D 0x5393 0x53C3 tabla_musicas seis melodias: que voces, un byte que no se lee y tres direcciones (0 = sin voz)
+F 0x5393 2,w3
+D 0x5535 0x553F pasos_murcielagos velocidad inicial de los diez murcielagos
+D 0x565A 0x5662 pasos_raton las cuatro direcciones del raton (Y, X)
+F 0x565A 2
+D 0x5662 0x5666 dibujos_raton y su dibujo
+D 0x5851 0x5860 ini_esqueleto los valores iniciales de 0xE329
+D 0x5860 0x5880 pasos_cria las dieciseis velocidades de los murcielagos que suelta el esqueleto
+F 0x5860 2
+D 0x5A54 0x5A5F ini_tijeras los valores iniciales de 0xE33B
+D 0x5C5F 0x5C67 ini_hacha los valores iniciales de 0xE347
+D 0x5DC3 0x5DCF ini_escorpiones los valores iniciales de 0xE350
+F 0x5DC3 3
+D 0x5E74 0x5E7A ini_arana los valores iniciales de 0xE360 y la esquina a la que se retira (Y 0x68, X 0x70)
+F 0x5E74 4,2
+D 0x60A5 0x60BD ini_soldados los valores iniciales de 0xE371, seis por soldado
+F 0x60A5 6
+D 0x6275 0x627A ini_duende los valores iniciales de 0xE36B
+D 0x6414 0x642F ini_calvos los valores iniciales de 0xE389: cuatro punteros a la tabla de pasos (que va dentro: 0x6426) y las velocidades de lo que tiran
+F 0x6414 w4,10,2
+D 0x655C 0x6579 ini_peludos los valores iniciales de 0xE39C: cuatro de seis bytes (y la esquina a la que vuelve cada uno), punteros y vidas
+F 0x655C 6,6,6,6,5
+D 0x66C3 0x66C7 ini_bigben los valores iniciales de 0xE3BA
+D 0x66C7 0x66CF pasos_bigben hacia donde van sus cuatro disparos (Y, X)
+F 0x66C7 2
+D 0x67DE 0x67E6 disparos_tanque cuantos disparos lleva el tanque segun la fase
+D 0x67E6 0x67FC pasos_tanque hacia donde salen, seis a cada lado (Y, X)
+F 0x67E6 2
+D 0x684E 0x685E tabla_andar las rutinas de las ocho direcciones del mando
+F 0x684E w1
+D 0x6B2F 0x6B36 se_van_tanques por fase: 1 = al ponerse delante del tunel desaparecen los soldados
+D 0x6D22 0x6D3A tabla_coger las doce rutinas de los objetos, por la letra (0xCE-0xE5, de dos en dos)
+F 0x6D22 w1
+D 0x725F 0x726F vram_arma donde estan en la VRAM los colores del dibujo del panel de cada arma
+F 0x725F w1
+D 0x726F 0x727F dibujo_arma por nivel del arma principal: de donde sale el dibujo del panel (mas 0x0600 el color y 0x0A80 el dibujo) y el del siguiente que se encuentre
+F 0x726F w2
+D 0x734E 0x736E salida_disparo por direccion: desde donde sale (Y, X) y a que velocidad (Y, X)
+F 0x734E 4
+D 0x736E 0x737E salida_golpe por direccion: donde se pone el hacha o el cuchillo
+F 0x736E 2
+D 0x737E 0x7393 sprite_arma por arma: direccion del dibujo y color
+F 0x737E 3
+D 0x7A68 0x7A69 ret_suelto_3 un `ret` detras de otro salto: no llega nada
+D 0x7DF2 0x7DF7 comparacion_saltada `cp 0F0h` y `jp c`: la primera de las cuatro esquinas del rebote, anulada por el `jp 7DF7h` de delante (el `cp 0E6h` de 0x7DED se queda sin uso)
+D 0x7E86 0x7E96 rebotes las ocho direcciones en que se busca sitio al rebotar
+F 0x7E86 2
+D 0x7F12 0x7F19 dano_arma cuanto quita cada arma, de la 1 a la 7: 1, 2, 5, 8, 45, 10, 10
+D 0x7F19 0x7F35 caja_arma por arma, el recuadro que golpea (Y, X, alto, ancho)
+F 0x7F19 4
+D 0x82AF 0x82FF efectos los ocho ruidos: diez registros del PSG cada uno (R4 a R13; los R8 y R9 van en su sitio pero no se escriben: el volumen queda a cargo de 0x4E76)
+F 0x82AF 10
+D 0x82FF 0x8303 limites_voz principio y final de la voz
+F 0x82FF w2
+D 0x8509 0x852D dibujos_caida los tres pasos de la caida, tres sprites cada uno: de donde y a que VRAM
+F 0x8509 w2
+D 0x852D 0x8535 txt_continue "CONTINUE"
+D 0x8535 0x887D tabla_puertas los agujeros y las trampillas: habitacion, a donde va, ventana, X, Y, color del suelo, texto del panel y fases ("0-1")
+F 0x8535 w3,2,1,w1,3
+D 0x887D 0x8885 fin_puertas la ficha a cero que la cierra
+D 0x8885 0x8897 panel_vacio dieciocho letras en blanco para la columna del panel
+F 0x8885 18
+D 0x8897 0x88A9 panel_fight las mismas con "FIGHT!"
+F 0x8897 18
+D 0x8953 0x895C txt_game_over "GAME_OVER": el guion bajo es el blanco de este juego de letras
+D 0x8E79 0x9000 restos_ensamblado restos: "GOB" y trozos de tres versiones mas viejas de esta misma parte (de 0x8E39 a 0x8E5D), con otras direcciones. No los lee nada en las partidas medidas
+F 0x8E79 16
+D 0x9000 0xA000 bloques los bloques del mapa: 4 x 4 letras cada uno. Hay 186 dibujados (hasta 0x9B9F); el resto es 0xC9
+F 0x9000 4
+D 0xA000 0xBF33 mapa la casa: 163 filas de 49 bloques; cada habitacion son 6 x 6
+F 0xA000 49
+D 0xBF33 0xC000 relleno_3 0xC9
+F 0xBF33 16
+D 0xC000 0xC800 color_casa los colores de las 256 letras de las habitaciones; el papel 0 se cambia por el color de la fase
+F 0xC000 8
+D 0xC800 0xD000 dibujo_casa sus dibujos
+F 0xC800 8
+D 0xD000 0xD800 color_jardin los colores de las letras del jardin
+F 0xD000 8
+D 0xD800 0xE000 dibujo_jardin sus dibujos
+F 0xD800 8
+D 0xE000 0xE500 sprites_chico el chico: cuatro pasos por direccion y tres colores
+F 0xE000 32
+D 0xE500 0xE800 sprites_brazo lo que se superpone al chico segun el arma que lleva (0x4C1A): ocho direcciones de tres dibujos
+F 0xE500 32
+D 0xE800 0xF8C0 sprites_enemigos los dibujos de todos los enemigos (tabla en 0x447D)
+F 0xE800 32
+D 0xF8C0 0xF920 sprites_titulo el sprite que acompana al que se lleva al chico en la presentacion (0x8A00)
+F 0xF8C0 32
+D 0xFD80 0xFD86 firma_2 "GOBLIN", en un hueco de la pagina 3
+D 0xF920 0xFD80 sprites_varios el tanque verde, las bengalas, las bolas de fuego, el brazo de la pistola de bengalas, el gris, disparos, la caida, las explosiones y el cuchillo
+F 0xF920 32
+D 0xFD86 0x10000 sprites_tanque_gris el tanque gris (0xFDA0), el cuchillo (0xFE60) y ceros; 0xF0 en el ultimo byte
+F 0xFD86 26,32
+B 0x4010 =====  ARRANQUE  =====
+L 0x4010 arranque La BIOS salta aqui: busca las ranuras del cartucho y de la RAM y prepara la partida
+B 0x40D1 =====  LA PARTIDA, DE PRINCIPIO A FIN  =====
+L 0x40D1 nueva_partida Pantalla, valores, presentacion y primera habitacion
+B 0x40F4 =====  EL BUCLE PRINCIPAL  =====
+L 0x40F4 bucle Una vuelta: mover al chico, lo que pisa, el arma, los enemigos, los golpes, los secretos y el reloj
+L 0x4133 a_final Ha tocado a Jimmy: el final, y vuelta a empezar
+L 0x412D a_game_over Sin fuerza y sin continuar: GAME OVER, y vuelta a empezar
+L 0x4139 prepara_pantalla SCREEN 2, sprites de 16 x 16, borde negro y sin teclas de funcion
+L 0x4180 pinta_marcador Escribe la columna de la derecha en la copia de la pantalla
+L 0x4249 rehace_habitacion Monta la habitacion de nuevo y la ensena
+L 0x4250 ensena_ventana Copia 24 x 24 letras de la rejilla a la copia de la pantalla y la sube
+L 0x4272 monta_rejilla Monta en la RAM la habitacion y las cuatro de al lado
+L 0x42A4 monta_habitacion Una habitacion: 7 x 7 bloques de 4 x 4 letras y encima los objetos que no se han cogido
+L 0x437D pinta_bloque Pinta el bloque A en HL de la rejilla: abre un paso al cambiar de habitacion
+L 0x43AE pone_enemigos Saca de la tabla los grupos de esta habitacion y deja sus sprites y sus dibujos
+L 0x44C9 quita_enemigos Vacia la lista de sprites y las banderas de los grupos
+L 0x485B valores_de_partida Variables a cero, valores iniciales y las tablas que se gastan, a la RAM
+B 0x4940 =====  CAMBIAR DE HABITACION  =====
+L 0x4940 cambia_habitacion Pasa a la de al lado (A = direccion del mando): corre la ventana 24 letras
+L 0x4951 cambia_arriba Se va por arriba
+L 0x4961 cambia_abajo Se va por abajo
+L 0x4971 cambia_izquierda Se va por la izquierda
+L 0x4981 cambia_derecha Se va por la derecha
+L 0x4A02 sube_jardin En el jardin no se mueve el chico: baja el jardin una fila de letras
+L 0x4A6F sube_letras Sube los juegos de letras a los tres tercios de la pantalla y les pone el color de la fase
+L 0x4AFD sube_pantalla La copia de la pantalla, a la VRAM
+L 0x4B10 pausa Cuenta HL hacia atras: es lo que marca el ritmo del juego
+L 0x4B18 a_letras HL en puntos -> en letras (los divide entre ocho)
+L 0x4B25 letra_en La letra de la copia de la pantalla en la fila L y la columna H
+L 0x4B45 azar Numero al azar en HL, con el registro R
+L 0x4B52 pinta_chico Los tres sprites del chico y sus dibujos
+L 0x4BA2 un_sprite Manda a la VRAM los cuatro bytes de un sprite
+L 0x4BBE dibujo_sin_arma Con las manos vacias o con la bomba: el dibujo tal cual, y una pausa que iguala el tiempo
+L 0x4BC4 sube_dibujo_chico 32 bytes del dibujo A del chico a la VRAM
+L 0x4BD5 dibujo_con_arma El dibujo del chico con el brazo del arma superpuesto
+B 0x4C62 =====  LA INTERRUPCION DE LA PARTIDA  =====
+L 0x4C62 interrupcion Gancho H.KEYI: reparte los sprites, cuenta el tiempo y toca la musica
+L 0x4CC6 int_sube_sprites Los sprites de los enemigos, cada uno en su plano
+L 0x4D0E int_musica Gancho H.TIMI: la musica, y vuelve sin pasar por el resto de la BIOS
+L 0x4D35 sube_del_cartucho BC bytes de HL (cartucho, incluida la pagina 3) a la VRAM DE
+L 0x4D80 esconde_enemigos Corta la lista de sprites: 0xD0 en el primero
+B 0x4D99 =====  EL MOTOR DE MUSICA  =====
+L 0x4D99 empieza_musica Pone la melodia A (1 a 6)
+L 0x4DD0 calla_musica Para las tres voces
+L 0x4DE4 copia_puntero Un puntero de la cabecera, si esa voz suena
+L 0x4DF5 prepara_musica Pone a cero el motor, el PSG en silencio y el gancho
+L 0x4E38 arranca_voces Enciende las voces que pide la melodia
+L 0x4E76 arranca_voz Una voz: puntero, pila de repeticiones y valores de fabrica
+L 0x4EB9 para_voces Apaga las voces de A y calla sus canales
+L 0x4EDB que_voces Devuelve las voces que suenan. No la llama nada
+L 0x4EDF toca Una vez por cuadro: las dos voces de la musica
+L 0x4EFC toca_voz Una voz: cuando se acaba la nota, lee la siguiente orden
+L 0x4F43 ord_siguiente Pasa a la orden siguiente
+L 0x4F51 ord_fin 0x85-0x89 y desde 0x8D: la voz se acaba
+L 0x4F6D ord_nota 0x00-0x5F: una nota
+L 0x4F99 ord_silencio 0x80: un silencio
+L 0x4FAC ord_volumen 0x60-0x6F: el volumen
+L 0x4FB6 ord_duracion 0x82 n: lo que duran las notas
+L 0x4FC1 ord_transporte 0x81 y 0x83 n: semitonos que se suman
+L 0x4FCC ord_envolvente 0x84 n n: el periodo de la envolvente
+L 0x4FE2 ord_forma 0x70-0x7F: la forma de la envolvente
+L 0x4FF6 ord_divide 0x8A n: veces que se parte la duracion, mas una
+L 0x5001 ord_repite 0x8B n: principio de lo que se repite n veces (0 = siempre)
+L 0x5027 ord_vuelve 0x8C: final de lo que se repite
+L 0x5050 nota_a_periodo La nota A -> periodo del PSG
+L 0x5081 calla_canal_c Restos: dos trozos que callan el canal C sin tocar los demas registros. No los llama nada
+L 0x50AC pon_psg Escribe E en el registro A del PSG y guarda copia
+L 0x50BC lee_copia_psg La copia de un registro del PSG. No la llama nada
+L 0x50C9 lee_musica El byte de (IY), de la pagina 0 del cartucho
+B 0x50D2 =====  EL CHICO  =====
+L 0x50D2 mueve_chico Lee el mando: gira, da un paso o corre el jardin; mira si esta en el espejo
+L 0x518C suma_a_sprites Suma C a la misma coordenada de los tres sprites
+L 0x5198 lee_mando Cursores o mando 1: la direccion mas alta de las dos
+L 0x51AB lee_disparo Espacio o boton 1
+L 0x51BE grupo_acabado Se ha acabado un grupo: espera un cuadro y suelta su premio (A = suceso)
+L 0x51EA mira_secretos Si algo toca el punto escondido de la habitacion, sale su premio
+L 0x526C suelta_premio Busca en la tabla de premios esta habitacion y este suceso y lo pone en el suelo
+L 0x5367 lee_premio Un byte de la ficha de premio (IX + C), de la pagina 0
+L 0x5375 lee_premio2 Lo mismo con IY
+L 0x5383 musica Pide una melodia: 0 calla, 0xFF prepara el motor
+L 0x53C3 pon_gancho Engancha la interrupcion del juego
+L 0x53D7 quita_gancho Quita la interrupcion del juego
+L 0x53E1 lee_pagina_0 El byte de (HL) del cartucho, que esta debajo de la BIOS
+L 0x53EE lee_pagina_3 El byte de (HL) del cartucho, que esta debajo de la RAM
+B 0x541F =====  COMO SE MUEVE CADA ENEMIGO  =====
+L 0x541F mueve_enemigos Cada grupo que este en la habitacion se mueve con su rutina
+L 0x54D0 mueve_murcielagos Diez murcielagos: arriba y abajo rebotando, y de lado segun la altura
+L 0x553F mueve_ratones Cuatro ratones: en linea recta; al chocar, otra direccion al azar
+L 0x5666 mueve_calavera La calavera persigue al chico; solo se ve si esta cerca o con las gafas
+L 0x5707 calavera_invisible Color 0: no se ve
+L 0x5710 calavera_visible Se ve
+L 0x571D calavera_anima Cambia de dibujo
+L 0x5730 niega_a Cambia el signo de A
+L 0x5733 mueve_esqueleto El esqueleto con alas da vueltas y suelta murcielagos
+L 0x57F0 mueve_cria Un murcielago de los suyos
+L 0x5880 mueve_tijeras El que tira tijeras: tres a la vez cuando esta en linea con el chico
+L 0x591E tira_tijeras_v Las lanza en vertical
+L 0x59D5 tijeras_en_mano Las pone donde esta el que las tira
+L 0x5A40 abre_tijeras_1 Abre el abanico: una tijera se desvia
+L 0x5A45 abre_tijeras_2 Idem
+L 0x5A4A abre_tijeras_3 Idem
+L 0x5A4F abre_tijeras_4 Idem
+L 0x5A5F mueve_hacha El del hacha: la lanza y vuelve a su mano
+L 0x5BC3 hacha_en_mano La pone donde esta el que la tira
+L 0x5C67 mueve_marlin El pez espada de la pared: no se mueve, colea
+L 0x5CA2 mueve_escorpiones Cuatro escorpiones: a ratos quietos, a ratos andando al azar
+L 0x5DB5 azar_menos1_2 Un numero al azar de -2 a 2
+L 0x5DCF mueve_arana La arana va a por el chico; cuando le muerde, se vuelve al centro
+L 0x5E6B paso_0 No se mueve
+L 0x5E6E paso_mas Un punto adelante
+L 0x5E71 paso_menos Un punto atras
+L 0x5E7A mueve_mano La mano: va al hombro del chico y se le agarra
+L 0x5EF1 mueve_soldados Los soldados del jardin: entran por arriba, bajan y disparan
+L 0x60BD mueve_duende El duende: invisible hasta que se para, y entonces lanza la mano
+L 0x6220 duende_a_un_lado Mira a un lado
+L 0x622D duende_al_otro Mira al otro
+L 0x623A azar_menos1_1 Un numero al azar de -1 a 1 (0 a 4 partido)
+L 0x6263 cabe_duende Si la letra de ese punto es de suelo libre
+L 0x627A mueve_calvos Los cuatro calvos: dan vueltas y tiran bolas de fuego; solo uno es de verdad
+L 0x642F mueve_peludos Los cuatro peludos rojos: sale uno cada vez, de su esquina, a por el chico
+L 0x6553 paso_peludo_0 No se mueve
+L 0x6556 paso_peludo_mas Tres puntos adelante
+L 0x6559 paso_peludo_menos Tres puntos atras
+L 0x6579 otro_peludo Le toca a otro: elige al azar el de verdad
+L 0x65B9 sprite_peludo Los sprites del monstruo A
+L 0x65CC mueve_bigben Big Ben va de lado a lado y dispara en cuatro direcciones
+L 0x66B9 bigben_a_derecha Rebota
+L 0x66BE bigben_a_izquierda Rebota
+L 0x66CF mueve_jimmy Jimmy saluda
+L 0x66F2 mueve_tanque_verde El tanque del jardin en las fases 3 a 5: aparece parpadeando y dispara
+L 0x672E tanque_listo Ya esta entero: fuerza = 10 por fase
+L 0x67AC sale_disparo Un disparo nuevo del tanque
+L 0x67FC mueve_tanque_gris El de las fases 6 y 8: lo mismo con otros colores
+L 0x6840 anda Salta a la rutina de la direccion A
+L 0x685E anda_derecha A la derecha
+L 0x6895 anda_arriba Arriba
+L 0x68EF anda_izquierda A la izquierda
+L 0x6926 anda_abajo Abajo
+L 0x696C anda_arriba_derecha En diagonal: no se pasa de habitacion
+L 0x69AD anda_arriba_izquierda En diagonal
+L 0x69EE anda_abajo_derecha En diagonal
+L 0x6A16 anda_abajo_izquierda En diagonal
+L 0x6A3E no_anda Choca: las mismas pausas y sin moverse
+L 0x6A4D si_anda Se mueve, con las pausas del ritmo
+L 0x6A5C hay_paso Si delante hay un paso a otra habitacion, en alguno de los dos puntos
+L 0x6A6C abre_paso Paso abierto, o puerta cerrada con llave (la gasta y la apunta en la lista)
+L 0x6ADD hay_pared Si delante hay algo que no se pisa, en alguno de los dos puntos
+L 0x6AED pisable 0xCE a 0xE6 y desde 0xF0 se pisa; lo demas, no
+L 0x6B06 letra_bajo_el_chico La letra que hay a (E, D) puntos del chico
+L 0x6B18 quita_soldados Delante del tunel, segun la fase, se van los enemigos
+B 0x6B36 =====  AGUJEROS Y TRAMPILLAS  =====
+L 0x6B36 cae_agujero El chico gira y cae; se busca la puerta en la tabla y se monta el sitio nuevo
+L 0x6CA6 dibujos_direccion Los tres dibujos del chico en una direccion
+L 0x6CB5 pinta_fase La marca de una fase en el panel
+L 0x6CCA mira_suelo Las cuatro esquinas sobre un agujero: cae. En el centro, telarana u objeto
+L 0x6D3A en_telarana Sobre la telarana se anda a un cuarto y no se dispara
+B 0x6D40 =====  LO QUE HACE CADA OBJETO  =====
+L 0x6D40 coge_bola Bola de cristal: una mas (hay siete) y su cartel
+L 0x6D56 coge_cerezas Cerezas: 10 de fuerza
+L 0x6D6C coge_frasco Frasco de medicina: 20 de fuerza y 2000 vueltas sin recibir dano
+L 0x6D88 coge_cafe Cafe: 50 de fuerza
+L 0x6D9E coge_arma El arma principal: un nivel mas
+L 0x6DC3 coge_lampara Lampara: una mas
+L 0x6DE0 coge_cruz Cruz: el dano, a la mitad, y el chico cambia de color
+L 0x6E06 coge_gafas Gafas: se ve lo invisible
+L 0x6E27 coge_bomba Bomba (arma 5)
+L 0x6E45 coge_bengalas Pistola de bengalas (arma 6)
+L 0x6E65 coge_cuchillo Cuchillo (arma 7)
+L 0x6E85 coge_llave Una llave mas
+L 0x6EA1 borra_objeto Lo quita de la tabla de objetos y del suelo
+L 0x6F1C letra_no_agujero Acarreo si esa letra no es de agujero
+B 0x6F28 =====  LAS ARMAS  =====
+L 0x6F28 mueve_arma El arma en el aire, el disparo nuevo y la tecla de cambiar
+L 0x6FED enciende_lampara Arma 8: gasta una lampara y se hace la luz
+L 0x7035 estalla La explosion: tres dibujos y se acaba
+L 0x70A9 arma_quieta Quita el arma del aire
+L 0x70C0 dispara Boton recien apretado: sale el arma, si se puede
+L 0x71BA cambia_arma GRAPH o el boton 2: el arma siguiente que se tenga
+L 0x71F9 panel_arma El dibujo del arma elegida, iluminado en el panel
+L 0x727F tiene_arma Acarreo si el arma 0xC01E la tiene el chico
+L 0x72BA dibujo_del_nivel Los dibujos del arma arrojadiza de este nivel, en el panel y en el suelo
+L 0x733A sube_de_pagina_0 BC bytes de la pagina 0 a la VRAM
+L 0x7345 un_byte_a_vram Un byte de la pagina 0 a la VRAM
+B 0x7393 =====  GOLPES: QUIEN DA A QUIEN  =====
+L 0x7393 golpes Parpadeo del chico y los golpes de cada grupo
+L 0x745F golpes_murcielagos 10 de dano; caen al primer golpe; 5 puntos
+L 0x74B6 golpes_ratones 10 de dano; caen al primer golpe; 5 puntos
+L 0x7522 golpes_calavera 20 de dano; 15 de aguante; 40 puntos
+L 0x7588 golpes_esqueleto Crias: 5 de dano y 5 puntos. El: 15 de dano, 50 de aguante, 30 puntos
+L 0x763C golpes_tijeras Tijera: 4 de dano, 5 puntos. El: 20 de dano, 15 de aguante, 50 puntos
+L 0x76EF golpes_hacha Hacha: 8 de dano, 5 puntos. El: 20 de dano, 15 de aguante, 50 puntos
+L 0x778F golpes_marlin No hace dano; 40 de aguante; 50 puntos. El rojo, ademas, para a los demas 2000 vueltas
+L 0x77FD golpes_escorpiones 20 de dano; 10 de aguante cada uno; 20 puntos
+L 0x785C cae_escorpion Uno menos
+L 0x7870 golpes_arana 20 de dano; 8 de aguante; 40 puntos
+L 0x78DC golpes_mano No quita de golpe: agarrada, 1 cada 8 vueltas; se suelta cambiando 20 veces de direccion
+L 0x796C golpes_soldados 25 de dano; un golpe; 20 puntos. Sus balas, 10
+L 0x79F6 golpes_duende 20 de dano; 100 de aguante; 75 puntos
+L 0x7A69 golpes_calvos 30 de dano; solo el de verdad y solo con el cuchillo; 150 de aguante; 200 puntos
+L 0x7B21 golpes_peludos 50 de dano; solo el de verdad y solo con la pistola de bengalas; 200 de aguante; 250 puntos
+L 0x7BC8 golpes_bigben 100 de dano; solo con la bomba; 250 de aguante; 1000 puntos
+L 0x7C52 golpes_jimmy Tocarle es el final; si le da un arma, desaparece
+L 0x7C90 golpes_tanque_verde 100 de dano y otros 100; 500 puntos
+L 0x7D14 golpes_tanque_gris 100 de dano; 500 puntos
+L 0x7D97 golpes_proyectiles Los disparos de los jefes: 20 de dano
+L 0x7DCA recibe Golpe: rebota lejos del enemigo, pierde A de fuerza, grita y parpadea 32 vueltas
+L 0x7E96 arma_toca El arma en el aire contra el recuadro DE-BC: acarreo y, en A, lo que quita
+L 0x7ED7 se_cruzan Si dos recuadros se tocan
+L 0x7F35 chico_toca El chico contra el recuadro DE-BC: acarreo si se tocan y no es invulnerable
+L 0x7F70 revienta Diez trozos en los sprites y doce estallidos alrededor
+L 0x7FB4 pinta_vida La fuerza que le queda al jefe, arriba en el panel
+L 0x800D suma_fuerza Suma A (o resta, si es negativo) a la fuerza, en BCD; 999 de tope
+L 0x80CC suma_puntos Suma HL puntos, y al TOP si lo pasa
+L 0x81AF cinco_cifras Tres bytes en BCD -> cinco cifras
+L 0x81D3 un_minuto Pasa un minuto en el reloj de la casa
+L 0x8244 ruido El efecto A (0 a 7): diez registros del PSG
+L 0x8268 grita La voz, bit a bit por el altavoz del teclado
+B 0x8303 =====  EL DIA Y LA NOCHE  =====
+L 0x8303 anochece A las 22 h, a oscuras
+L 0x8326 parpadea Sesenta apagones de pantalla, uno por cuadro
+L 0x8343 a_oscuras Pinta de negro las letras de la casa; las de los objetos quedan en amarillo
+L 0x83F8 amanece A las 4, o con la lampara, vuelve la luz
+L 0x8430 sin_fuerza Sin fuerza: el chico cae y la pantalla se deshace. Disparo y arriba-izquierda, se continua
+B 0x88A9 =====  PRESENTACION, FINAL Y CARTELES  =====
+L 0x88A9 presentacion El titulo y el que se lleva a Jimmy, hasta que se pulsa el disparo
+L 0x88D8 final Los rotulos del final sobre el titulo
+L 0x891A game_over GAME OVER, y espera
+L 0x897D espera_disparo Un rato mirando el disparo
+L 0x8998 musica_1 La melodia de la presentacion
+L 0x899E musica_4 La del final
+L 0x89A4 musica_0 Silencio
+L 0x895C interrupcion_final Gancho H.KEYI del final: rotulos y musica
+L 0x89AA sube_titulo Los dibujos y los colores del titulo, a los tres tercios
+L 0x89E7 nombres_del_titulo La pantalla del titulo
+L 0x8A00 sprites_del_titulo Tres sprites de la presentacion
+L 0x8A10 rotulo_siguiente Una letra mas de los rotulos cada cuadro
+L 0x8A67 suelo_del_final Limpia la pantalla del final
+L 0x8A72 borra_rotulos Borra la mitad de abajo
+L 0x8A7E esconde_sprites 0xD0 en toda la tabla
+L 0x8A90 rotulo_nuevo Pasa a la linea siguiente, a la pausa o al fin
+L 0x8ACD donde_rotulo Donde va la letra: centrado
+L 0x8AFE escena_monstruo El que cruza la pantalla andando y se lleva a Jimmy
+L 0x8B58 saludo_final El padre saluda con el brazo mientras pasan los rotulos
+L 0x8B72 paso_monstruo Uno de sus tres dibujos
+L 0x8B8D pinta_recorte Un recorte de letras en la pantalla
+L 0x8BB7 guarda_recorte Guarda lo que hay debajo
+L 0x8BD5 quita_jimmy Borra a Jimmy del suelo cuando lo cogen
+L 0x8BEE pone_sprites_titulo Dibujo y color de los tres sprites
+L 0x8C29 sprites_con_monstruo Los lleva con el monstruo
+L 0x8C65 gancho_final Engancha la interrupcion del final
+L 0x8C76 sin_gancho Quita los ganchos
+L 0x8C7F cartel El cartel de la habitacion, si lo tiene
+L 0x8D4E pinta_bolas Las bolas de cristal recogidas, en el cartel
+L 0x8D96 sube_letras_cartel BC bytes de la pagina 0 a dos tercios de la VRAM
+L 0x8DB3 marco_cartel El marco y el fondo negro
+L 0x8DE7 letras_cartel Las 144 letras del cartel
+L 0x8E00 letras_de_vuelta Vuelve a poner las de la habitacion
+L 0x8E56 pinta_martillo El martillo, en el cartel de la fase 7
+C 0x401E apunta el TOP, cifras de en medio
+C 0x4021 apunta el TOP, cifras bajas
+C 0x4046 pone el cartucho en la pagina 2
+C 0x4054 (que ranuras estan ampliadas)
+C 0x406A apunta ranura de la RAM
+C 0x406E ranura de la RAM
+C 0x4073 que ranura hay en cada pagina
+C 0x4078 ranura del cartucho
+C 0x4081 cambia de ranura las paginas
+C 0x4084 registro de subranuras
+C 0x4093 apunta registro de subranuras
+C 0x4097 hace tiempo
+C 0x409B que ranura hay en cada pagina
+C 0x40A7 cambia de ranura las paginas
+C 0x40AA registro de subranuras
+C 0x40B9 apunta registro de subranuras
+C 0x40BD hace tiempo
+C 0x40C1 apunta ranuras con el cartucho entero, puerto
+C 0x40C5 apunta ranuras con el cartucho, subranura
+C 0x40CA apunta ranuras del juego, puerto
+C 0x40CE apunta ranuras del juego, subranura
+C 0x40D1 quita la interrupcion del juego
+C 0x40D4 SCREEN 2, sprites de 16 x 16, borde negro y sin teclas de funcion
+C 0x40D7 variables a cero
+C 0x40DA escribe la columna de la derecha en la copia de la pantalla
+C 0x40DD 0 puntos
+C 0x40E0 suma HL puntos
+C 0x40E3 prepara el motor
+C 0x40E5 pide una melodia
+C 0x40E8 vacia la lista de sprites y las banderas de los grupos
+C 0x40EB el titulo y el que se lleva a Jimmy
+C 0x40EE apaga la pantalla
+C 0x40F1 el chico gira y cae
+C 0x40F4 lee el mando
+C 0x40F7 las cuatro esquinas sobre un agujero
+C 0x40FA el arma en el aire
+C 0x40FD saca de la tabla los grupos de esta habitacion y deja sus sprites y sus dibujos
+C 0x4100 cada grupo que este en la habitacion se mueve con su rutina
+C 0x4103 parpadeo del chico y los golpes de cada grupo
+C 0x4106 si algo toca el punto escondido de la habitacion
+C 0x4109 A las 22 h
+C 0x410C A las 4, o con la lampara
+C 0x410F si no es 0, no se muere: solo lo pone a 0 el arranque
+C 0x4113 si no es 0
+C 0x4115 sin fuerza
+C 0x4118 se ha quedado sin fuerza
+C 0x411C si no es 0
+C 0x411F fin de la escena, o ha tocado a Jimmy
+C 0x4123 si no es 0
+C 0x4126 (contador de vueltas)
+C 0x412A una vuelta
+C 0x412D GAME OVER
+C 0x4130 pantalla
+C 0x4133 los rotulos del final sobre el titulo
+C 0x4136 pantalla
+C 0x4139 quita la interrupcion del juego
+C 0x413F apunta tabla de nombres de SCREEN 2
+C 0x4145 apunta tabla de colores
+C 0x414B apunta tabla de dibujos
+C 0x4151 apunta tabla de sprites
+C 0x4157 apunta dibujos de los sprites
+C 0x415A SCREEN 2
+C 0x415E apunta color de la tinta
+C 0x4161 apunta color del fondo
+C 0x4164 apunta color del borde
+C 0x4167 apunta sin clic en las teclas
+C 0x416C color del borde
+C 0x416F borra la pantalla
+C 0x4176 registro del VDP
+C 0x4179 corta la lista de sprites
+C 0x417C engancha la interrupcion del juego
+C 0x4181 (la columna del marcador)
+C 0x418A 7 bytes
+C 0x4198 (puerto de la VRAM segun la BIOS)
+C 0x419D 24 veces
+C 0x4252 donde empieza la ventana en la rejilla
+C 0x426C 24 veces
+C 0x4278 una habitacion
+C 0x4281 una habitacion
+C 0x428A una habitacion
+C 0x4293 una habitacion
+C 0x429C una habitacion
+C 0x42A0 apunta filas corridas del jardin
+C 0x42A4 la habitacion
+C 0x42AE (la rejilla de 76 x 76 letras)
+C 0x42D9 casilla de trabajo
+C 0x42F3 4 veces
+C 0x42F5 casilla de trabajo
+C 0x42FC apunta casilla de trabajo
+C 0x42FF casilla de trabajo
+C 0x4303 apunta casilla de trabajo
+C 0x4307 7 veces
+C 0x4309 casilla de trabajo
+C 0x4310 apunta casilla de trabajo
+C 0x4313 casilla de trabajo
+C 0x431A apunta casilla de trabajo
+C 0x431E 7 veces
+C 0x4322 (la tabla de objetos, menos una ficha)
+C 0x432B que objeto
+C 0x4333 casilla de trabajo
+C 0x433C casilla de trabajo
+C 0x4353 donde, en la rejilla
+C 0x4356 donde, en la rejilla
+C 0x4366 el byte de 
+C 0x4371 2 veces
+C 0x4375 2 veces
+C 0x4377 otra vuelta
+C 0x43AB 4 veces
+C 0x43B2 si no es 0
+C 0x43B4 apunta los enemigos de la habitacion ya estan puestos
+C 0x43C4 28 veces
+C 0x43C6 la habitacion
+C 0x43C9 (la tabla de enemigos)
+C 0x43D0 que grupo
+C 0x43EF (banderas de los grupos)
+C 0x43F6 (sprites de los murcielagos)
+C 0x440E final de la lista de sprites
+C 0x4415 origen
+C 0x4422 4 veces
+C 0x4436 origen
+C 0x443C destino
+C 0x4442 bytes
+C 0x444A otra vuelta
+C 0x4451 (sprites de los murcielagos)
+C 0x447A 15 veces
+C 0x44C9 quita la interrupcion del juego
+C 0x44CD apunta los enemigos de la habitacion ya estan puestos
+C 0x44D3 apunta final de la lista de sprites
+C 0x44E4 28 veces
+C 0x44E6 (lista de sprites de los enemigos)
+C 0x44EC Y = 0xD1: fuera de la pantalla
+C 0x44F0 (banderas de los grupos)
+C 0x44F3 (banderas de los grupos impares)
+C 0x44F6 48 bytes
+C 0x44FD VRAM: el sprite 0
+C 0x4500 128 bytes
+C 0x4505 rellena la VRAM
+C 0x4508 el estado del VDP
+C 0x450F apunta vueltas que les quedan a los enemigos parados
+C 0x4512 apunta el boton sigue apretado
+C 0x4515 apunta hay un arma en el aire
+C 0x4518 apunta como va el arma: 0 vuela, 1 choca, 5 ha dado
+C 0x451B engancha la interrupcion del juego
+C 0x485B quita la interrupcion del juego
+C 0x4861 (filas corridas del jardin)
+C 0x4864 211 bytes
+C 0x486E (la copia de la pantalla, desde la segunda columna)
+C 0x4871 767 bytes
+C 0x487E 99 bytes
+C 0x4883 (la tabla de objetos)
+C 0x4889 1145 bytes
+C 0x4893 (la tabla de objetos)
+C 0x4899 el byte de 
+C 0x48A8 (la tabla de enemigos)
+C 0x48AE el byte de 
+C 0x48BA (final de la tabla de objetos)
+C 0x48D5 apunta la fuerza, centenas
+C 0x48D8 engancha la interrupcion del juego
+C 0x4956 pinta el bloque A en HL de la rejilla
+C 0x4966 pinta el bloque A en HL de la rejilla
+C 0x4976 pinta el bloque A en HL de la rejilla
+C 0x4986 pinta el bloque A en HL de la rejilla
+C 0x4990 apunta filas corridas del jardin
+C 0x4993 apunta casilla de trabajo
+C 0x4996 apunta casilla de trabajo
+C 0x499D apunta donde empieza la ventana en la rejilla
+C 0x49A0 copia 24 x 24 letras de la rejilla a la copia de la pantalla y la sube
+C 0x49A3 251.4 ms
+C 0x49A6 cuenta HL hacia atras
+C 0x49A9 corta la lista de sprites
+C 0x49AF casilla de trabajo
+C 0x49B4 apunta donde empieza la ventana en la rejilla
+C 0x49B7 copia 24 x 24 letras de la rejilla a la copia de la pantalla y la sube
+C 0x49BA filas corridas del jardin
+C 0x49BE apunta filas corridas del jardin
+C 0x49C5 10.5 ms
+C 0x49C8 cuenta HL hacia atras
+C 0x49CB otra vuelta
+C 0x49D1 apunta filas corridas del jardin
+C 0x49DA la habitacion
+C 0x49DD casilla de trabajo
+C 0x49E2 apunta la habitacion
+C 0x49E5 monta la habitacion de nuevo y la ensena
+C 0x49E8 la habitacion
+C 0x49FA melodia 2: la habitacion de Big Ben
+C 0x49FC pide una melodia
+C 0x4A08 filas corridas del jardin
+C 0x4A0C apunta filas corridas del jardin
+C 0x4A0F apunta casilla de trabajo
+C 0x4A12 apunta casilla de trabajo
+C 0x4A16 donde empieza la ventana en la rejilla
+C 0x4A19 casilla de trabajo
+C 0x4A1E apunta donde empieza la ventana en la rejilla
+C 0x4A21 copia 24 x 24 letras de la rejilla a la copia de la pantalla y la sube
+C 0x4A24 filas corridas del jardin
+C 0x4A29 filas corridas del jardin = 24
+C 0x4A2F si es 0
+C 0x4A31 sprites de los soldados
+C 0x4A48 16 veces
+C 0x4A4B 62.9 ms
+C 0x4A4E cuenta HL hacia atras
+C 0x4A53 apunta filas corridas del jardin
+C 0x4A56 donde empieza la ventana en la rejilla
+C 0x4A5D apunta donde empieza la ventana en la rejilla
+C 0x4A60 la habitacion
+C 0x4A63 casilla de trabajo
+C 0x4A68 apunta la habitacion
+C 0x4A6F apaga la pantalla
+C 0x4A72 juego de letras: 0xC000 casa, 0xD000 jardin
+C 0x4A75 VRAM: el dibujo de la letra 0x00, tercio 2
+C 0x4A79 apunta casilla de trabajo
+C 0x4A7C juego de letras: 0xC000 casa, 0xD000 jardin
+C 0x4A7F VRAM: el color de la letra 0x00, tercio 1
+C 0x4A82 2048 bytes
+C 0x4A85 BC bytes de HL 
+C 0x4A88 juego de letras: 0xC000 casa, 0xD000 jardin
+C 0x4A8B VRAM: el color de la letra 0x00, tercio 2
+C 0x4A8E 2048 bytes
+C 0x4A91 BC bytes de HL 
+C 0x4A94 juego de letras: 0xC000 casa, 0xD000 jardin
+C 0x4A97 VRAM: el color de la letra 0x00, tercio 3
+C 0x4A9A 2048 bytes
+C 0x4A9D BC bytes de HL 
+C 0x4AA0 casilla de trabajo
+C 0x4AA3 VRAM: el dibujo de la letra 0x00, tercio 1
+C 0x4AA6 2048 bytes
+C 0x4AA9 BC bytes de HL 
+C 0x4AAC casilla de trabajo
+C 0x4AAF VRAM: el dibujo de la letra 0x00, tercio 2
+C 0x4AB2 2048 bytes
+C 0x4AB5 BC bytes de HL 
+C 0x4AB8 casilla de trabajo
+C 0x4ABB VRAM: el dibujo de la letra 0x00, tercio 3
+C 0x4ABE 2048 bytes
+C 0x4AC1 BC bytes de HL 
+C 0x4ACA quita la interrupcion del juego
+C 0x4ACD lee la VRAM
+C 0x4ADD escribe en la VRAM
+C 0x4AE6 1 de noche, 3 acaba de encender la lampara
+C 0x4AEB 1 de noche, 3 acaba de encender la lampara = 1
+C 0x4AF6 engancha la interrupcion del juego
+C 0x4AF9 enciende la pantalla
+C 0x4AFD quita la interrupcion del juego
+C 0x4B00 (la copia de la pantalla)
+C 0x4B03 VRAM: fila 0, columna 0
+C 0x4B06 768 bytes
+C 0x4B09 copia a la VRAM
+C 0x4B0C engancha la interrupcion del juego
+C 0x4B3F (la copia de la pantalla)
+C 0x4B45 semilla del azar
+C 0x4B4E apunta semilla del azar
+C 0x4B52 quita la interrupcion del juego
+C 0x4B55 puerto de la VRAM segun la BIOS
+C 0x4B5C prepara la VRAM para escribir
+C 0x4B5F (segundo sprite del chico)
+C 0x4B64 manda a la VRAM los cuatro bytes de un sprite
+C 0x4B6A prepara la VRAM para escribir
+C 0x4B6D (Y del chico)
+C 0x4B72 manda a la VRAM los cuatro bytes de un sprite
+C 0x4B78 prepara la VRAM para escribir
+C 0x4B7B (tercer sprite del chico)
+C 0x4B80 manda a la VRAM los cuatro bytes de un sprite
+C 0x4B83 engancha la interrupcion del juego
+C 0x4B8C el dibujo del chico con el brazo del arma superpuesto
+C 0x4B92 la piel del chico
+C 0x4B95 32 bytes del dibujo A del chico a la VRAM
+C 0x4B9B la ropa del chico
+C 0x4B9E 32 bytes del dibujo A del chico a la VRAM
+C 0x4BA3 a la VRAM
+C 0x4BA5 hace tiempo
+C 0x4BAA a la VRAM
+C 0x4BAC hace tiempo
+C 0x4BB1 a la VRAM
+C 0x4BB3 hace tiempo
+C 0x4BB8 a la VRAM
+C 0x4BBA hace tiempo
+C 0x4BBE 6.4 ms
+C 0x4BC1 cuenta HL hacia atras
+C 0x4BD1 BC bytes de HL 
+C 0x4BD6 arma elegida (0 = ninguna)
+C 0x4BDB con las manos vacias o con la bomba
+C 0x4BDF arma elegida (0 = ninguna)
+C 0x4BE5 con las manos vacias o con la bomba
+C 0x4BEF 32 bytes del dibujo A del chico a la VRAM
+C 0x4BFE (un dibujo de sprite a medio montar)
+C 0x4C07 32 veces
+C 0x4C09 arma elegida (0 = ninguna)
+C 0x4C40 (un dibujo de sprite a medio montar)
+C 0x4C45 el byte de 
+C 0x4C4D 32 veces
+C 0x4C58 quita la interrupcion del juego
+C 0x4C5B copia a la VRAM
+C 0x4C5E engancha la interrupcion del juego
+C 0x4C67 los sprites de los enemigos
+C 0x4C6B los enemigos de la habitacion ya estan puestos
+C 0x4C6F si es 0
+C 0x4C75 apunta el quinto sprite de la linea
+C 0x4C7A los sprites de los enemigos
+C 0x4C7D (contador del reparto de sprites)
+C 0x4C89 lista de sprites de los enemigos
+C 0x4C8E lista de sprites de los enemigos = 3
+C 0x4C91 (lista de sprites de los enemigos)
+C 0x4C97 final de la lista de sprites
+C 0x4CB6 quien se queda sin pintar
+C 0x4CB9 quien tiene el plano 3
+C 0x4CC0 final de la lista de sprites
+C 0x4CC9 final de la lista de sprites
+C 0x4CCF (lista de sprites de los enemigos)
+C 0x4CDC prepara la VRAM para escribir
+C 0x4CE0 puerto de la VRAM segun la BIOS
+C 0x4CE8 a la VRAM
+C 0x4CEB 4 veces
+C 0x4CF7 vueltas que les quedan a los enemigos parados
+C 0x4CFC gancho H
+C 0x4CFF (interrupciones, hasta 60: un minuto de la casa)
+C 0x4D06 gancho H
+C 0x4D0B pasa un minuto en el reloj de la casa
+C 0x4D0E (contador de cuadros)
+C 0x4D25 apunta quien se queda sin pintar
+C 0x4D28 otra vuelta
+C 0x4D2C otra vuelta
+C 0x4D2F apunta quien tiene el plano 3
+C 0x4D32 otra vuelta
+C 0x4D35 quita la interrupcion del juego
+C 0x4D40 puerto de la VRAM segun la BIOS
+C 0x4D45 ranuras con el cartucho entero, puerto
+C 0x4D49 ranuras con el cartucho, subranura
+C 0x4D4D ranuras del juego, subranura
+C 0x4D52 ranuras del juego, puerto
+C 0x4D57 hace tiempo
+C 0x4D5C apunta registro de subranuras
+C 0x4D5F hace tiempo
+C 0x4D64 a la VRAM
+C 0x4D71 hace tiempo
+C 0x4D75 apunta registro de subranuras
+C 0x4D78 hace tiempo
+C 0x4D7C engancha la interrupcion del juego
+C 0x4D80 quita la interrupcion del juego
+C 0x4D83 VRAM: el sprite 0
+C 0x4D86 prepara la VRAM para escribir
+C 0x4D8A puerto de la VRAM segun la BIOS
+C 0x4D90 a la VRAM
+C 0x4D92 hace tiempo
+C 0x4D95 engancha la interrupcion del juego
+C 0x4DAD (datos de la primera voz)
+C 0x4DB0 un puntero de la cabecera
+C 0x4DB3 (datos de la segunda voz)
+C 0x4DB6 un puntero de la cabecera
+C 0x4DB9 (datos de la tercera voz)
+C 0x4DBC un puntero de la cabecera
+C 0x4DC0 (datos de la primera voz)
+C 0x4DC3 (datos de la segunda voz)
+C 0x4DC6 (datos de la tercera voz)
+C 0x4DD9 apaga las voces de A y calla sus canales
+C 0x4DF6 prepara el PSG
+C 0x4DFB (la primera voz)
+C 0x4DFE (variables de la musica)
+C 0x4E01 256 bytes
+C 0x4E09 lee el PSG
+C 0x4E13 escribe E en el registro A del PSG y guarda copia
+C 0x4E1A escribe E en el registro A del PSG y guarda copia
+C 0x4E1E escribe E en el registro A del PSG y guarda copia
+C 0x4E22 escribe E en el registro A del PSG y guarda copia
+C 0x4E47 apunta voces que suenan
+C 0x4E53 lee el PSG
+C 0x4E5B lo escribe en el PSG
+C 0x4E60 (la primera voz)
+C 0x4E67 una voz
+C 0x4E6E 4 veces
+C 0x4E71 apunta voces que suenan
+C 0x4E84 lo escribe en el PSG
+C 0x4E88 lo escribe en el PSG
+C 0x4E90 lo escribe en el PSG
+C 0x4E9D pila de repeticiones
+C 0x4EAC forma de la envolvente
+C 0x4EB4 veces que se parte la duracion
+C 0x4ECA escribe E en el registro A del PSG y guarda copia
+C 0x4ED0 escribe E en el registro A del PSG y guarda copia
+C 0x4ED6 escribe E en el registro A del PSG y guarda copia
+C 0x4EDB voces que suenan
+C 0x4EE6 la primera voz
+C 0x4EEA una voz
+C 0x4EF2 la segunda voz
+C 0x4EF6 una voz
+C 0x4F05 cuadros que faltan
+C 0x4F08 por donde va la voz
+C 0x4F0B por donde va la voz
+C 0x4F16 0x00-0x5F
+C 0x4F1B 0x60-0x6F
+C 0x4F20 0x70-0x7F
+C 0x4F28 0x82 n
+C 0x4F35 0x8A n
+C 0x4F48 por donde va la voz
+C 0x4F4B por donde va la voz
+C 0x4F4E otra vuelta
+C 0x4F54 escribe E en el registro A del PSG y guarda copia
+C 0x4F67 escribe E en el registro A del PSG y guarda copia
+C 0x4F6B otra vuelta
+C 0x4F75 escribe E en el registro A del PSG y guarda copia
+C 0x4F7A escribe E en el registro A del PSG y guarda copia
+C 0x4F7D duracion
+C 0x4F80 veces que se parte la duracion
+C 0x4F88 otra vuelta
+C 0x4F8A cuadros que faltan
+C 0x4F92 por donde va la voz
+C 0x4F95 por donde va la voz
+C 0x4FA2 escribe E en el registro A del PSG y guarda copia
+C 0x4FA6 escribe E en el registro A del PSG y guarda copia
+C 0x4FA9 otra vuelta
+C 0x4FB0 escribe E en el registro A del PSG y guarda copia
+C 0x4FB3 pasa a la orden siguiente
+C 0x4FB8 el byte de 
+C 0x4FBB duracion
+C 0x4FBE pasa a la orden siguiente
+C 0x4FC3 el byte de 
+C 0x4FC6 transporte
+C 0x4FC9 pasa a la orden siguiente
+C 0x4FD3 escribe E en el registro A del PSG y guarda copia
+C 0x4FDC escribe E en el registro A del PSG y guarda copia
+C 0x4FDF pasa a la orden siguiente
+C 0x4FE4 forma de la envolvente
+C 0x4FEA escribe E en el registro A del PSG y guarda copia
+C 0x4FF0 escribe E en el registro A del PSG y guarda copia
+C 0x4FF3 pasa a la orden siguiente
+C 0x4FF8 el byte de 
+C 0x4FFB veces que se parte la duracion
+C 0x4FFE pasa a la orden siguiente
+C 0x5004 el byte de 
+C 0x500F pila de repeticiones
+C 0x501D pila de repeticiones
+C 0x5020 pila de repeticiones
+C 0x5027 pila de repeticiones
+C 0x502A pila de repeticiones
+C 0x5047 pila de repeticiones
+C 0x504A pila de repeticiones
+C 0x504D pasa a la orden siguiente
+C 0x505A otra vuelta
+C 0x5078 otra vuelta
+C 0x5086 escribe E en el registro A del PSG y guarda copia
+C 0x508F escribe E en el registro A del PSG y guarda copia
+C 0x50AC lo escribe en el PSG
+C 0x50B4 (copia del PSG)
+C 0x50C1 (copia del PSG)
+C 0x50CD el byte de 
+C 0x50D6 si es 0
+C 0x50D9 contador de vueltas
+C 0x50E1 cursores o mando 1: la direccion mas alta de las dos
+C 0x50E4 ficha de la direccion
+C 0x50EE cuenta HL hacia atras
+C 0x50F8 (color del chico)
+C 0x50FF apunta ficha de la direccion
+C 0x5103 (a donde mira el chico)
+C 0x510E cuenta HL hacia atras
+C 0x5114 salta a la rutina de la direccion A
+C 0x511D paso en Y
+C 0x5120 suma C a la misma coordenada de los tres sprites
+C 0x5123 (X del chico)
+C 0x5126 paso en X
+C 0x5129 suma C a la misma coordenada de los tres sprites
+C 0x512E (la piel del chico)
+C 0x5131 dibujo de la piel
+C 0x5136 (a donde mira el chico)
+C 0x513A (el paso de andar (0 a 3))
+C 0x5141 que pie toca
+C 0x5147 apunta el paso de andar (0 a 3)
+C 0x514A que pie toca
+C 0x514E que pie toca
+C 0x5152 pelo y pies
+C 0x5155 ropa
+C 0x515A pelo y pies, el otro paso
+C 0x515D ropa, el otro paso
+C 0x5160 (el pelo y los pies del chico)
+C 0x5169 la habitacion
+C 0x5174 Y del chico
+C 0x5179 Y del chico distinto de 160
+C 0x517F X del chico distinto de 28
+C 0x5185 bolas de cristal distinto de 7
+C 0x5186 el cartel de la habitacion
+C 0x5189 el chico gira y cae
+C 0x5195 3 veces
+C 0x519A el mando
+C 0x51A0 el mando
+C 0x51AD el boton
+C 0x51B3 el boton
+C 0x51BE apunta casilla de trabajo
+C 0x51C1 contador de cuadros
+C 0x51D4 la habitacion
+C 0x51D7 habitacion
+C 0x51DC la habitacion, byte alto
+C 0x51DF habitacion
+C 0x51E5 10 veces
+C 0x51E7 busca en la tabla de premios esta habitacion y este suceso y lo pone en el suelo
+C 0x51F3 (puntos secretos ya encontrados)
+C 0x51FA habitacion
+C 0x51FF la habitacion, byte alto
+C 0x5202 habitacion
+C 0x520B 10 veces
+C 0x521F Y
+C 0x5226 X
+C 0x5235 apunta casilla de trabajo
+C 0x5275 un byte de la ficha de premio 
+C 0x527B un byte de la ficha de premio 
+C 0x5281 la habitacion
+C 0x5288 la habitacion, byte alto
+C 0x5291 otra vuelta
+C 0x529A un byte de la ficha de premio 
+C 0x52AC (la tabla de enemigos)
+C 0x52B3 habitacion
+C 0x52B9 la habitacion, byte alto
+C 0x52BC habitacion
+C 0x52C2 casilla de trabajo
+C 0x52C5 que grupo
+C 0x52CC que grupo
+C 0x52D4 lo mismo con IY
+C 0x52E5 que objeto
+C 0x52ED habitacion
+C 0x52F0 habitacion
+C 0x52F8 otra vuelta
+C 0x5303 habitacion
+C 0x5306 habitacion
+C 0x5312 otra vuelta
+C 0x5315 (la tabla de objetos)
+C 0x531C que objeto
+C 0x5322 habitacion
+C 0x5325 habitacion
+C 0x532D lo mismo con IY
+C 0x5333 lo mismo con IY
+C 0x533B habitacion
+C 0x533E habitacion
+C 0x5343 lo mismo con IY
+C 0x5346 que objeto
+C 0x534B lo mismo con IY
+C 0x534E donde, en la rejilla
+C 0x5353 lo mismo con IY
+C 0x5356 donde, en la rejilla
+C 0x535C sale un premio
+C 0x535E el efecto A 
+C 0x5364 otra vuelta
+C 0x536F el byte de 
+C 0x537D el byte de 
+C 0x5388 pone a cero el motor
+C 0x538F pone la melodia A 
+C 0x53CD apunta gancho H.KEYI
+C 0x53D0 apunta a donde salta el gancho
+C 0x53DB apunta gancho H.KEYI
+C 0x53E4 ranura del cartucho
+C 0x53E7 lee la otra pagina 0
+C 0x53F5 ranuras con el cartucho, subranura
+C 0x53F9 ranuras del juego, subranura
+C 0x53FD ranuras del juego, puerto
+C 0x5402 hace tiempo
+C 0x5406 apunta registro de subranuras
+C 0x5409 hace tiempo
+C 0x540E cambia de ranura las paginas
+C 0x5410 hace tiempo
+C 0x5414 apunta registro de subranuras
+C 0x5417 hace tiempo
+C 0x5427 apunta vueltas que les quedan a los enemigos parados
+C 0x5431 diez murcielagos
+C 0x543A cuatro ratones
+C 0x5443 la calavera persigue al chico
+C 0x544C el esqueleto con alas da vueltas y suelta murcielagos
+C 0x5455 el que tira tijeras
+C 0x545E el del hacha
+C 0x5467 el pez espada de la pared
+C 0x5470 cuatro escorpiones
+C 0x5479 la arana va a por el chico
+C 0x5482 la mano
+C 0x548B los soldados del jardin
+C 0x5494 el duende
+C 0x549D los cuatro calvos
+C 0x54A6 los cuatro peludos rojos
+C 0x54AF big Ben va de lado a lado y dispara en cuatro direcciones
+C 0x54BD jimmy saluda
+C 0x54C5 el tanque del jardin en las fases 3 a 5: aparece parpadeando y dispara
+C 0x54CC el de las fases 6 y 8: lo mismo con otros colores
+C 0x54D9 (velocidades de los murcielagos)
+C 0x54DC 10 bytes
+C 0x54E4 sprites de los murcielagos
+C 0x54E8 (velocidades de los murcielagos)
+C 0x54EF esta fuera de la pantalla?
+C 0x54F1 lo esta
+C 0x5532 10 veces
+C 0x5548 (velocidades de los ratones)
+C 0x554B 8 bytes
+C 0x5553 sprites de los ratones
+C 0x5557 (velocidades de los ratones)
+C 0x5563 Y
+C 0x5567 esta fuera de la pantalla?
+C 0x5569 lo esta
+C 0x556E Y
+C 0x5574 X
+C 0x5578 dibujo
+C 0x559C HL en puntos -> en letras 
+C 0x559F la letra de la copia de la pantalla en la fila L y la columna H
+C 0x55A6 suelo libre
+C 0x55B6 HL en puntos -> en letras 
+C 0x55B9 la letra de la copia de la pantalla en la fila L y la columna H
+C 0x55BF suelo libre
+C 0x55CC HL en puntos -> en letras 
+C 0x55CF la letra de la copia de la pantalla en la fila L y la columna H
+C 0x55D6 suelo libre
+C 0x55E6 HL en puntos -> en letras 
+C 0x55E9 la letra de la copia de la pantalla en la fila L y la columna H
+C 0x55EF suelo libre
+C 0x55FB un numero al azar
+C 0x5609 dibujo
+C 0x5625 Y
+C 0x5628 Y
+C 0x562D X
+C 0x5630 X
+C 0x5633 (velocidades de los ratones)
+C 0x563E dibujo
+C 0x5643 dibujo
+C 0x5651 (contador de los ratones)
+C 0x566E apunta contador de la calavera
+C 0x5673 apunta aguante de la calavera
+C 0x5676 (contador de la calavera)
+C 0x567D (Y del chico)
+C 0x5681 sprites de la calavera
+C 0x5688 cambia de dibujo
+C 0x568B lleva las gafas: se ve lo invisible
+C 0x568F color 0: no se ve
+C 0x5692 se ve
+C 0x5698 Y
+C 0x569B Y
+C 0x569E X
+C 0x56B8 Y
+C 0x56BB Y
+C 0x56BE Y del segundo sprite
+C 0x56C2 X
+C 0x56C5 X
+C 0x56C8 X del segundo
+C 0x56D1 cambia el signo de A
+C 0x56D5 Y
+C 0x56D8 X
+C 0x56DB cambia el signo de A
+C 0x56E5 se ve
+C 0x56EB otra vuelta
+C 0x56F0 otra vuelta
+C 0x56F5 otra vuelta
+C 0x56FA otra vuelta
+C 0x56FF otra vuelta
+C 0x5704 otra vuelta
+C 0x5707 color
+C 0x570B color del segundo
+C 0x5710 color
+C 0x5714 color del segundo
+C 0x571A otra vuelta
+C 0x571F dibujo
+C 0x5724 dibujo
+C 0x5727 dibujo del segundo
+C 0x572C dibujo del segundo
+C 0x573C (la vuelta del esqueleto, coseno)
+C 0x573F 15 bytes
+C 0x5746 apunta aguante del esqueleto
+C 0x574C sprites del esqueleto
+C 0x5750 la vuelta del esqueleto, seno
+C 0x575C la vuelta del esqueleto, coseno
+C 0x5760 apunta la vuelta del esqueleto, coseno
+C 0x576C la vuelta del esqueleto, seno
+C 0x5770 apunta la vuelta del esqueleto, seno
+C 0x5773 la vuelta del esqueleto, coseno
+C 0x5778 X
+C 0x577B X del segundo
+C 0x577E la vuelta del esqueleto, seno
+C 0x5783 Y
+C 0x5786 Y del segundo sprite
+C 0x5789 (contador del aleteo)
+C 0x5792 dibujo
+C 0x5797 dibujo
+C 0x579A dibujo del segundo
+C 0x579F dibujo del segundo
+C 0x57A3 apunta contador del aleteo
+C 0x57A6 sprites de los murcielagos del esqueleto
+C 0x57AA numero al azar en HL
+C 0x57B8 esta fuera de la pantalla?
+C 0x57BA lo esta
+C 0x57BD el sprite siguiente
+C 0x57C2 4 veces
+C 0x57C8 Y
+C 0x57CB X
+C 0x57CE X
+C 0x57D4 (velocidades de las crias)
+C 0x57D8 Y
+C 0x57DB esta fuera de la pantalla?
+C 0x57DE un murcielago de los suyos
+C 0x57E2 el sprite siguiente
+C 0x57ED 4 veces
+C 0x57F0 Y
+C 0x5800 X
+C 0x5803 Y
+C 0x5813 Y
+C 0x5816 Y
+C 0x5819 Y
+C 0x581C X
+C 0x581F X
+C 0x5822 X
+C 0x5825 X
+C 0x582D dibujo
+C 0x5832 dibujo
+C 0x5835 X
+C 0x584D Y
+C 0x5889 (altura del salto)
+C 0x588C 11 bytes
+C 0x5893 apunta aguante del de las tijeras
+C 0x5899 sprites del de las tijeras
+C 0x58A5 apunta altura del salto
+C 0x58A9 X
+C 0x58AC X
+C 0x58AF X del segundo
+C 0x58BD Y
+C 0x58C0 Y
+C 0x58C3 Y del segundo sprite
+C 0x58D5 dibujo
+C 0x58DA dibujo
+C 0x58DD dibujo del segundo
+C 0x58E2 dibujo del segundo
+C 0x58E5 (Y del chico)
+C 0x58E9 sprites de las tijeras
+C 0x58ED Y
+C 0x58F3 Y del tercero
+C 0x58F6 esta fuera de la pantalla?
+C 0x58F8 no: esta a la vista
+C 0x58FB sprites del de las tijeras
+C 0x58FF Y
+C 0x5905 Y del chico
+C 0x590E X
+C 0x5914 X del chico
+C 0x591A las lanza en vertical
+C 0x591E las pone donde esta el que las tira
+C 0x5923 Y del chico
+C 0x5926 Y
+C 0x5934 la primera, Y
+C 0x5937 la primera, X
+C 0x593A la segunda, Y
+C 0x593D la segunda, X
+C 0x5940 la tercera, Y
+C 0x5943 la tercera, X
+C 0x5946 dibujo
+C 0x5949 dibujo del segundo
+C 0x594C la ropa del chico
+C 0x5950 las pone donde esta el que las tira
+C 0x5955 X del chico
+C 0x5958 X
+C 0x5966 la primera, Y
+C 0x5969 la primera, X
+C 0x596C la segunda, Y
+C 0x596F la segunda, X
+C 0x5972 la tercera, Y
+C 0x5975 la tercera, X
+C 0x5978 dibujo
+C 0x597B dibujo del segundo
+C 0x597E la ropa del chico
+C 0x5982 sprites de las tijeras
+C 0x5986 (velocidades de las tijeras)
+C 0x598A el sprite siguiente
+C 0x598F numero al azar en HL
+C 0x5999 velocidad de la tijera, Y
+C 0x599C Y
+C 0x599F Y
+C 0x59A2 velocidad de la tijera, X
+C 0x59A5 X
+C 0x59A8 X
+C 0x59AB Y
+C 0x59B0 Y menor de 16
+C 0x59B8 X
+C 0x59BD X menor de 24
+C 0x59CB 3 veces
+C 0x59CE fuera de la pantalla
+C 0x59D2 otra vuelta
+C 0x59D5 sprites de las tijeras
+C 0x59D9 sprites del de las tijeras
+C 0x59DD Y
+C 0x59E0 Y
+C 0x59E3 Y del segundo sprite
+C 0x59E6 Y del tercero
+C 0x59E9 X
+C 0x59EC X
+C 0x59EF X del segundo
+C 0x59F2 X del tercero
+C 0x59F5 (velocidades de las tijeras)
+C 0x5A10 apunta velocidad del salto
+C 0x5A1B apunta paso de lado
+C 0x5A21 velocidad de la segunda, Y
+C 0x5A25 abre el abanico
+C 0x5A28 velocidad de la segunda, X
+C 0x5A2C idem
+C 0x5A2F velocidad de la tercera, Y
+C 0x5A33 idem
+C 0x5A36 velocidad de la tercera, X
+C 0x5A3A idem
+C 0x5A3D otra vuelta
+C 0x5A40 velocidad de la segunda, Y
+C 0x5A45 velocidad de la segunda, X
+C 0x5A4A velocidad de la tercera, Y
+C 0x5A4F velocidad de la tercera, X
+C 0x5A68 (altura del salto)
+C 0x5A6B 8 bytes
+C 0x5A72 apunta aguante del del hacha
+C 0x5A78 sprites del del hacha
+C 0x5A7C altura del salto
+C 0x5A7F velocidad del salto
+C 0x5A84 apunta altura del salto
+C 0x5A88 Y
+C 0x5A8B Y
+C 0x5A8E Y del segundo sprite
+C 0x5A99 paso de lado
+C 0x5A9C X
+C 0x5A9F X
+C 0x5AA2 X del segundo
+C 0x5AB4 dibujo
+C 0x5AB9 dibujo
+C 0x5ABC dibujo del segundo
+C 0x5AC1 dibujo del segundo
+C 0x5AC4 (Y del chico)
+C 0x5AC8 sprite del hacha
+C 0x5ACC Y
+C 0x5ACF esta fuera de la pantalla?
+C 0x5AD1 no: esta a la vista
+C 0x5AD4 sprites del del hacha
+C 0x5AD8 Y
+C 0x5ADE Y del chico
+C 0x5AE7 X
+C 0x5AED X del chico
+C 0x5AF7 la pone donde esta el que la tira
+C 0x5AFC Y del chico
+C 0x5AFF Y
+C 0x5B09 Y del chico
+C 0x5B0C X del chico
+C 0x5B10 la pone donde esta el que la tira
+C 0x5B15 X del chico
+C 0x5B18 X
+C 0x5B22 Y del chico
+C 0x5B25 X del chico
+C 0x5B29 sprite del hacha
+C 0x5B2D (velocidad del hacha, Y)
+C 0x5B31 velocidad del hacha, Y
+C 0x5B38 Y
+C 0x5B3B Y
+C 0x5B3E velocidad del hacha, X
+C 0x5B45 X
+C 0x5B48 X
+C 0x5B4B sprites del del hacha
+C 0x5B4F X
+C 0x5B63 dibujo
+C 0x5B6A si es 0
+C 0x5B6D Y
+C 0x5B73 Y
+C 0x5B7C X
+C 0x5B82 X
+C 0x5B8E X
+C 0x5B93 X menor de 24
+C 0x5B9B otra vuelta
+C 0x5B9E Y
+C 0x5BA3 Y menor de 16
+C 0x5BAB otra vuelta
+C 0x5BB0 apunta el hacha vuelve
+C 0x5BB3 otra vuelta
+C 0x5BB8 apunta el hacha vuelve
+C 0x5BBB otra vuelta
+C 0x5BBE fuera de la pantalla
+C 0x5BC3 sprite del hacha
+C 0x5BC7 sprites del del hacha
+C 0x5BCB Y
+C 0x5BCE Y
+C 0x5BD1 X
+C 0x5BD4 X
+C 0x5BD7 (velocidad del hacha, Y)
+C 0x5BF6 apunta velocidad del salto
+C 0x5BFC paso de lado
+C 0x5C01 apunta paso de lado
+C 0x5C07 el hacha vuelve
+C 0x5C0B si es 0
+C 0x5C0C sprites del del hacha
+C 0x5C18 Y
+C 0x5C1B Y
+C 0x5C2B X
+C 0x5C2E X
+C 0x5C3D apunta velocidad del hacha, Y
+C 0x5C43 apunta velocidad del hacha, Y
+C 0x5C49 apunta velocidad del hacha, Y
+C 0x5C4F apunta velocidad del hacha, X
+C 0x5C55 apunta velocidad del hacha, X
+C 0x5C5B apunta velocidad del hacha, X
+C 0x5C70 apunta aguante del pez espada
+C 0x5C79 sprites del pez espada
+C 0x5C80 dibujo
+C 0x5C84 dibujo del segundo
+C 0x5C88 la ropa del chico
+C 0x5C8C dibujo del cuarto
+C 0x5C91 dibujo
+C 0x5C95 dibujo del segundo
+C 0x5C99 la ropa del chico
+C 0x5C9D dibujo del cuarto
+C 0x5CAC (pasos y tiempos de los escorpiones)
+C 0x5CAF 12 bytes
+C 0x5CB6 apunta aguante de los escorpiones
+C 0x5CB9 apunta aguante de los escorpiones
+C 0x5CBC apunta aguante de los escorpiones
+C 0x5CBF apunta aguante de los escorpiones
+C 0x5CC2 sprites de los escorpiones
+C 0x5CC6 (pasos y tiempos de los escorpiones)
+C 0x5CD6 paso en Y
+C 0x5CDA X
+C 0x5CDD paso en X
+C 0x5CE5 la letra de la copia de la pantalla en la fila L y la columna H
+C 0x5CEB suelo libre
+C 0x5CF8 HL en puntos -> en letras 
+C 0x5CFB la letra de la copia de la pantalla en la fila L y la columna H
+C 0x5D01 suelo libre
+C 0x5D0E HL en puntos -> en letras 
+C 0x5D11 la letra de la copia de la pantalla en la fila L y la columna H
+C 0x5D17 suelo libre
+C 0x5D23 HL en puntos -> en letras 
+C 0x5D26 la letra de la copia de la pantalla en la fila L y la columna H
+C 0x5D2B suelo libre
+C 0x5D30 no es suelo libre
+C 0x5D36 paso en X
+C 0x5D39 X
+C 0x5D3C X del segundo
+C 0x5D3F Y
+C 0x5D42 paso en Y
+C 0x5D45 Y
+C 0x5D48 Y del segundo sprite
+C 0x5D4B vueltas que le quedan
+C 0x5D53 dibujo
+C 0x5D58 dibujo
+C 0x5D5B dibujo del segundo
+C 0x5D60 dibujo del segundo
+C 0x5D69 el siguiente: dos sprites
+C 0x5D77 paso en Y
+C 0x5D7A un numero al azar de -2 a 2
+C 0x5D7D paso en X
+C 0x5D80 paso en Y
+C 0x5D8E un numero al azar
+C 0x5D92 vueltas que le quedan
+C 0x5D95 otra vuelta
+C 0x5D98 dibujo
+C 0x5D9C dibujo del segundo
+C 0x5DA0 otra vuelta
+C 0x5DA3 dibujo
+C 0x5DA7 dibujo del segundo
+C 0x5DAB otra vuelta
+C 0x5DB2 otra vuelta
+C 0x5DB5 numero al azar en HL
+C 0x5DD9 (la arana se retira)
+C 0x5DDC 4 bytes
+C 0x5DE3 apunta aguante de la arana
+C 0x5DE6 sprites de la arana
+C 0x5DEA (la arana se retira)
+C 0x5DEE contador
+C 0x5DF8 se retira
+C 0x5E05 apunta a donde va la arana
+C 0x5E0C Y
+C 0x5E0F meta, Y
+C 0x5E12 no se mueve
+C 0x5E15 un punto adelante
+C 0x5E18 un punto atras
+C 0x5E1C Y
+C 0x5E1F Y del segundo sprite
+C 0x5E26 X
+C 0x5E29 meta, X
+C 0x5E2C no se mueve
+C 0x5E2F un punto adelante
+C 0x5E32 un punto atras
+C 0x5E36 X
+C 0x5E39 X del segundo
+C 0x5E44 dibujo
+C 0x5E49 dibujo
+C 0x5E4C dibujo del segundo
+C 0x5E51 dibujo del segundo
+C 0x5E58 meta, Y
+C 0x5E5C X
+C 0x5E5F meta, X
+C 0x5E67 se retira
+C 0x5E7A sprite de la mano
+C 0x5E7E (Y del chico)
+C 0x5E82 Y
+C 0x5E85 esta fuera de la pantalla?
+C 0x5E88 lleva las gafas: se ve lo invisible
+C 0x5E8C si no es 0
+C 0x5E8F cuanto lleva agarrada la mano
+C 0x5E93 si no es 0
+C 0x5E96 color
+C 0x5E9D color
+C 0x5EA4 Y del chico
+C 0x5EAD dibujo
+C 0x5EB3 Y
+C 0x5EB6 Y
+C 0x5EB9 X
+C 0x5EBC X del chico
+C 0x5EC8 dibujo
+C 0x5ECE X
+C 0x5ED1 X
+C 0x5ED5 dibujo
+C 0x5EDB Y
+C 0x5EDE Y
+C 0x5EE1 otra vuelta
+C 0x5EE4 dibujo
+C 0x5EEA X
+C 0x5EED X
+C 0x5EFA (variables de los soldados)
+C 0x5EFD 24 bytes
+C 0x5F05 sprites de los soldados
+C 0x5F0B el siguiente: tres sprites
+C 0x5F11 esta fuera de la pantalla?
+C 0x5F13 no: esta a la vista
+C 0x5F16 numero al azar en HL
+C 0x5F24 la letra de arriba, en el centro menor de 240
+C 0x5F27 y la de al lado
+C 0x5F2C y la de al lado menor de 240
+C 0x5F33 X
+C 0x5F37 Y del segundo sprite
+C 0x5F3B X del segundo
+C 0x5F3F Y del tercero
+C 0x5F43 X del tercero
+C 0x5F47 Y
+C 0x5F4C Y menor de 176
+C 0x5F4F fuera de la pantalla
+C 0x5F53 fuera de la pantalla
+C 0x5F57 fuera de la pantalla
+C 0x5F5D 4 veces
+C 0x5F5F sprites de las balas
+C 0x5F64 sprites de los soldados
+C 0x5F68 (variables de los soldados)
+C 0x5F6F Y
+C 0x5F72 esta fuera de la pantalla?
+C 0x5F74 lo esta
+C 0x5F77 contador de los pies
+C 0x5F7A contador de los pies
+C 0x5F82 dibujo
+C 0x5F87 dibujo
+C 0x5F8A dibujo del segundo
+C 0x5F8F dibujo del segundo
+C 0x5F92 la ropa del chico
+C 0x5F97 la ropa del chico
+C 0x5F9A X
+C 0x5F9D paso en X
+C 0x5FA1 Y
+C 0x5FA8 HL en puntos -> en letras 
+C 0x5FB1 no es suelo
+C 0x5FB9 HL en puntos -> en letras 
+C 0x5FBC la letra de la copia de la pantalla en la fila L y la columna H
+C 0x5FC2 no es suelo
+C 0x5FCA HL en puntos -> en letras 
+C 0x5FCD la letra de la copia de la pantalla en la fila L y la columna H
+C 0x5FD3 no es suelo
+C 0x5FDA HL en puntos -> en letras 
+C 0x5FDD la letra de la copia de la pantalla en la fila L y la columna H
+C 0x5FE2 suelo
+C 0x5FEA paso en X
+C 0x5FED X
+C 0x5FF0 paso en X
+C 0x5FF3 X
+C 0x5FF6 X del segundo
+C 0x5FF9 X del tercero
+C 0x5FFC numero al azar en HL
+C 0x6005 Y
+C 0x600A Y, 168 o mas
+C 0x6010 X
+C 0x6014 HL en puntos -> en letras 
+C 0x6017 la letra de la copia de la pantalla en la fila L y la columna H
+C 0x601D no es suelo
+C 0x6024 HL en puntos -> en letras 
+C 0x6027 la letra de la copia de la pantalla en la fila L y la columna H
+C 0x602C no es suelo
+C 0x602F Y
+C 0x6032 Y del segundo sprite
+C 0x6035 Y del tercero
+C 0x603A esta fuera de la pantalla?
+C 0x603C lo esta
+C 0x6052 HL en puntos -> en letras 
+C 0x6055 la letra de la copia de la pantalla en la fila L y la columna H
+C 0x607D esta fuera de la pantalla?
+C 0x607F lo esta
+C 0x6082 Y
+C 0x6088 X
+C 0x608F el siguiente: tres sprites
+C 0x609A el sprite siguiente
+C 0x60C7 (variables del duende)
+C 0x60CA 5 bytes
+C 0x60D1 apunta aguante del duende
+C 0x60D4 sprites del duende
+C 0x60D8 (variables del duende)
+C 0x60E3 color
+C 0x60E7 color del segundo
+C 0x60EB color del tercero
+C 0x60F6 si no es 0
+C 0x60FA color
+C 0x60FD color del segundo
+C 0x6100 color del tercero
+C 0x6103 contador del dibujo
+C 0x6106 contador del dibujo
+C 0x610E dibujo
+C 0x6116 dibujo del segundo
+C 0x611B dibujo del segundo
+C 0x611E la ropa del chico
+C 0x6123 la ropa del chico
+C 0x6129 dibujo del segundo
+C 0x612E dibujo del segundo
+C 0x6131 la ropa del chico
+C 0x6136 la ropa del chico
+C 0x6139 paso en Y
+C 0x613C Y
+C 0x6140 X
+C 0x6148 si la letra de ese punto es de suelo libre
+C 0x6154 si la letra de ese punto es de suelo libre
+C 0x6160 si la letra de ese punto es de suelo libre
+C 0x616C si la letra de ese punto es de suelo libre
+C 0x6173 Y
+C 0x6176 Y del segundo sprite
+C 0x6179 Y del tercero
+C 0x617F X
+C 0x6183 Y
+C 0x618B si la letra de ese punto es de suelo libre
+C 0x6197 si la letra de ese punto es de suelo libre
+C 0x61A3 si la letra de ese punto es de suelo libre
+C 0x61AF si la letra de ese punto es de suelo libre
+C 0x61B6 X
+C 0x61B9 X del segundo
+C 0x61BC X del tercero
+C 0x61C3 parado
+C 0x61C7 parado
+C 0x61CE paso en Y
+C 0x61D2 paso en X
+C 0x61DE dibujo del segundo
+C 0x61E2 la ropa del chico
+C 0x61E6 sprite de la mano
+C 0x61EA Y = 0xD1: fuera de la pantalla
+C 0x61F3 Y
+C 0x61F6 X
+C 0x61F9 X
+C 0x61FE apunta aguante de la mano
+C 0x6205 paso en Y
+C 0x6208 un numero al azar de -1 a 1 
+C 0x620B paso en X
+C 0x620E numero al azar en HL
+C 0x6212 un numero al azar
+C 0x6216 vueltas que le quedan
+C 0x6219 paso en Y
+C 0x6220 dibujo
+C 0x6224 dibujo del segundo
+C 0x6228 la ropa del chico
+C 0x622D dibujo
+C 0x6231 dibujo del segundo
+C 0x6235 la ropa del chico
+C 0x623A numero al azar en HL
+C 0x6246 paso en Y
+C 0x624B paso en Y
+C 0x6258 paso en X
+C 0x625D paso en X
+C 0x6260 otra vuelta
+C 0x6269 HL en puntos -> en letras 
+C 0x626C la letra de la copia de la pantalla en la fila L y la columna H
+C 0x6271 suelo libre
+C 0x6284 (variables de los calvos)
+C 0x6287 18 bytes
+C 0x628E apunta aguante del calvo
+C 0x6291 numero al azar en HL
+C 0x6297 apunta cual es el de verdad
+C 0x629E si es 0
+C 0x62A1 cual es el de verdad
+C 0x62A7 sprites de los calvos
+C 0x62B7 color del segundo
+C 0x62BB sprites de los calvos
+C 0x62BF (variables de los calvos)
+C 0x62C9 por donde va en la tabla de pasos
+C 0x62D4 Y
+C 0x62D7 X
+C 0x62DB X
+C 0x62DE Y del segundo sprite
+C 0x62E2 Y del segundo sprite
+C 0x62E5 X del segundo
+C 0x62E9 X del segundo
+C 0x62EC Y del tercero
+C 0x62F0 Y del tercero
+C 0x62F3 X del tercero
+C 0x62F7 X del tercero
+C 0x62FA velocidad de su bola, Y
+C 0x6309 Y del chico
+C 0x6312 X
+C 0x6318 X del chico
+C 0x6321 por que paso de la vuelta van
+C 0x6329 dibujo del segundo
+C 0x632E dibujo del segundo
+C 0x6331 la ropa del chico
+C 0x6336 la ropa del chico
+C 0x6339 por que paso de la vuelta van
+C 0x633E por que paso de la vuelta van distinto de 50
+C 0x6351 por donde va en la tabla de pasos
+C 0x6354 por donde va en la tabla de pasos
+C 0x635B el siguiente: tres sprites
+C 0x6365 por que paso de la vuelta van
+C 0x636F apunta por que paso de la vuelta van
+C 0x6372 sprites de los disparos
+C 0x6376 (velocidades de las bolas de fuego)
+C 0x637A el sprite siguiente
+C 0x637F velocidad de la bola, Y
+C 0x6382 velocidad de la bola, X
+C 0x6388 velocidad de la bola, Y
+C 0x638B Y
+C 0x638E Y
+C 0x6391 velocidad de la bola, X
+C 0x6394 X
+C 0x6397 X
+C 0x639A Y
+C 0x639F Y menor de 8
+C 0x63A7 X
+C 0x63AC X menor de 16
+C 0x63BA 4 veces
+C 0x63BE velocidad de la bola, Y
+C 0x63C1 velocidad de la bola, X
+C 0x63C4 fuera de la pantalla
+C 0x63C8 otra vuelta
+C 0x63CE X
+C 0x63D8 velocidad de su bola, X
+C 0x63E1 Y
+C 0x63EB velocidad de su bola, Y
+C 0x63F2 sprites de los disparos
+C 0x6403 Y
+C 0x6406 Y
+C 0x6409 X
+C 0x640C X
+C 0x6439 (variables de los peludos)
+C 0x643C 29 bytes
+C 0x6443 apunta aguante del peludo
+C 0x6449 sprites de los peludos
+C 0x644D y sus sprites
+C 0x6453 a cual le toca salir
+C 0x6457 tiempo que lleva
+C 0x6462 se retira
+C 0x646F su esquina, X
+C 0x6472 meta, Y
+C 0x6475 meta, X
+C 0x647C Y
+C 0x647F meta, Y
+C 0x6482 no se mueve
+C 0x6485 tres puntos adelante
+C 0x6488 tres puntos atras
+C 0x648C Y
+C 0x648F Y del segundo sprite
+C 0x6493 Y del segundo sprite
+C 0x6496 Y del tercero
+C 0x649A Y del tercero
+C 0x649D Y del cuarto
+C 0x64A1 Y del cuarto
+C 0x64A8 X
+C 0x64AB meta, X
+C 0x64AE no se mueve
+C 0x64B1 tres puntos adelante
+C 0x64B4 tres puntos atras
+C 0x64B8 X
+C 0x64BB X del segundo
+C 0x64BF X del segundo
+C 0x64C2 X del tercero
+C 0x64C6 X del tercero
+C 0x64C9 X del cuarto
+C 0x64CD X del cuarto
+C 0x64D0 tiempo que lleva
+C 0x64D8 la ropa del chico
+C 0x64E2 la ropa del chico
+C 0x64E5 dibujo del cuarto
+C 0x64EA dibujo del cuarto
+C 0x64F2 la ropa del chico
+C 0x64F5 dibujo del cuarto
+C 0x64FA dibujo del cuarto
+C 0x64FD Y
+C 0x6503 meta, Y
+C 0x650A X
+C 0x6510 meta, X
+C 0x6517 se retira
+C 0x651B se retira
+C 0x651E tiempo que lleva
+C 0x6524 a cual le toca salir
+C 0x6527 (a cual le toca salir)
+C 0x652A y sus sprites
+C 0x6541 (variables de los peludos)
+C 0x6548 apunta a cual le toca salir
+C 0x654B apunta y sus sprites
+C 0x654F le toca a otro
+C 0x6579 (variables de los peludos)
+C 0x6583 color
+C 0x6587 color del segundo
+C 0x658B color del tercero
+C 0x658F color del cuarto
+C 0x6593 (variables de los peludos)
+C 0x6597 numero al azar en HL
+C 0x65A0 los sprites del monstruo A
+C 0x65A3 lleva las gafas: se distingue al jefe de verdad
+C 0x65A8 color
+C 0x65AC color del segundo
+C 0x65B0 color del tercero
+C 0x65B4 color del cuarto
+C 0x65C3 sprites de los peludos
+C 0x65D6 (variables de Big Ben)
+C 0x65D9 4 bytes
+C 0x65E0 apunta aguante de Big Ben
+C 0x65E3 sprites de Big Ben
+C 0x65E7 (variables de Big Ben)
+C 0x65F5 paso en X
+C 0x65F8 el sprite siguiente
+C 0x65FF X
+C 0x6604 8 veces
+C 0x6616 paso en X
+C 0x6619 numero al azar en HL
+C 0x661D un numero al azar
+C 0x6621 vueltas que le quedan
+C 0x6624 vueltas que le quedan
+C 0x6630 el sprite siguiente
+C 0x6633 dibujo
+C 0x6638 dibujo
+C 0x663D 8 veces
+C 0x6646 X menor de 16
+C 0x664B rebota
+C 0x664E sprites de los disparos
+C 0x6658 el sprite siguiente
+C 0x665B Y
+C 0x665E esta fuera de la pantalla?
+C 0x6660 no: esta a la vista
+C 0x6669 Y
+C 0x666E Y
+C 0x6671 X
+C 0x6676 X
+C 0x6681 4 veces
+C 0x6684 hacia donde va, Y
+C 0x6687 Y
+C 0x668A Y
+C 0x668D hacia donde va, X
+C 0x6690 X
+C 0x6693 X
+C 0x6696 Y
+C 0x669B Y, 184 o mas
+C 0x669E X
+C 0x66A3 X menor de 16
+C 0x66AB otra vuelta
+C 0x66AE fuera de la pantalla
+C 0x66B2 X
+C 0x66B6 otra vuelta
+C 0x66B9 paso en X
+C 0x66BE paso en X
+C 0x66CF sprites de Jimmy
+C 0x66D3 contador de vueltas
+C 0x66D9 dibujo
+C 0x66DE dibujo
+C 0x66E1 dibujo del segundo
+C 0x66E6 dibujo del segundo
+C 0x66E9 la ropa del chico
+C 0x66EE la ropa del chico
+C 0x66F4 ya esta entero
+C 0x66FE sprites del tanque verde
+C 0x6707 color
+C 0x670B color del segundo
+C 0x670F color del tercero
+C 0x6713 color del cuarto
+C 0x6717 color del quinto
+C 0x671B color del sexto
+C 0x6721 el sprite siguiente
+C 0x6726 color
+C 0x672B 6 veces
+C 0x6730 la fase
+C 0x6734 si no es 0
+C 0x6738 apunta la fase
+C 0x6741 apunta aguante del tanque
+C 0x6744 la fase
+C 0x674F apunta disparos del tanque
+C 0x6753 sprites de los disparos
+C 0x6757 (disparos del tanque)
+C 0x675B cuantos disparos
+C 0x675E sprites del tanque verde
+C 0x6765 lo esta
+C 0x6766 Y
+C 0x6769 esta fuera de la pantalla?
+C 0x676B Y = 209
+C 0x676E Y
+C 0x6771 velocidad, Y
+C 0x6774 Y
+C 0x6777 X
+C 0x677A velocidad, X
+C 0x677D X
+C 0x6780 Y
+C 0x6785 Y, 191 o mas
+C 0x6788 X
+C 0x678D X menor de 16
+C 0x6795 el sprite siguiente
+C 0x67A1 fuera de la pantalla
+C 0x67A5 X
+C 0x67A9 otra vuelta
+C 0x67AF X del chico
+C 0x67B4 X del chico menor de 96
+C 0x67BB Y
+C 0x67BF X
+C 0x67C7 un numero al azar
+C 0x67D5 velocidad, Y
+C 0x67DA velocidad, X
+C 0x67FE ya esta entero
+C 0x6808 sprites del tanque gris
+C 0x6811 color
+C 0x6815 color del segundo
+C 0x6819 color del tercero
+C 0x681D color del cuarto
+C 0x6821 color del quinto
+C 0x6825 color del sexto
+C 0x682A sprites de los disparos
+C 0x682E (disparos del tanque)
+C 0x6832 cuantos disparos
+C 0x6835 sprites del tanque gris
+C 0x683A esta fuera de la pantalla?
+C 0x683C lo esta
+C 0x6860 apunta casilla de trabajo
+C 0x686B si delante hay un paso a otra habitacion
+C 0x686E hay paso
+C 0x6879 si delante hay algo que no se pisa
+C 0x687C choca
+C 0x687F se mueve
+C 0x6884 pasa a la de al lado 
+C 0x6887 (X del chico)
+C 0x688C suma C a la misma coordenada de los tres sprites
+C 0x688F los tres sprites del chico y sus dibujos
+C 0x6897 apunta casilla de trabajo
+C 0x68A2 si delante hay un paso a otra habitacion
+C 0x68A5 hay paso
+C 0x68B0 si delante hay algo que no se pisa
+C 0x68B3 choca
+C 0x68BA se mueve
+C 0x68BF pasa a la de al lado 
+C 0x68C2 (Y del chico)
+C 0x68C7 suma C a la misma coordenada de los tres sprites
+C 0x68CA los tres sprites del chico y sus dibujos
+C 0x68D0 la letra de debajo del tunel
+C 0x68D5 la letra de debajo del tunel distinto de 250
+C 0x68D7 delante del tunel
+C 0x68DA se mueve
+C 0x68DD Y del chico
+C 0x68E2 Y del chico, 144 o mas
+C 0x68E5 el paso de andar (0 a 3)
+C 0x68E9 en el jardin no se mueve el chico
+C 0x68F1 apunta casilla de trabajo
+C 0x68FC si delante hay un paso a otra habitacion
+C 0x68FF hay paso
+C 0x690A si delante hay algo que no se pisa
+C 0x690D choca
+C 0x6910 se mueve
+C 0x6915 pasa a la de al lado 
+C 0x6918 (X del chico)
+C 0x691D suma C a la misma coordenada de los tres sprites
+C 0x6920 los tres sprites del chico y sus dibujos
+C 0x6928 apunta casilla de trabajo
+C 0x6933 si delante hay un paso a otra habitacion
+C 0x6936 hay paso
+C 0x6941 si delante hay algo que no se pisa
+C 0x6944 choca
+C 0x694B se mueve
+C 0x6950 pasa a la de al lado 
+C 0x6953 (Y del chico)
+C 0x6958 suma C a la misma coordenada de los tres sprites
+C 0x695B los tres sprites del chico y sus dibujos
+C 0x6966 Y del chico menor de 175
+C 0x6969 choca
+C 0x6970 paso en X
+C 0x697C si delante hay algo que no se pisa
+C 0x697F choca
+C 0x6986 se mueve
+C 0x6989 la letra de debajo del tunel
+C 0x698E la letra de debajo del tunel distinto de 250
+C 0x6991 delante del tunel
+C 0x6994 se mueve
+C 0x6997 Y del chico
+C 0x699C Y del chico, 144 o mas
+C 0x699F el paso de andar (0 a 3)
+C 0x69A3 en el jardin no se mueve el chico
+C 0x69A6 paso en Y
+C 0x69B1 paso en X
+C 0x69BD si delante hay algo que no se pisa
+C 0x69C0 choca
+C 0x69C7 se mueve
+C 0x69CA la letra de debajo del tunel
+C 0x69CF la letra de debajo del tunel distinto de 250
+C 0x69D2 delante del tunel
+C 0x69D5 se mueve
+C 0x69D8 Y del chico
+C 0x69DD Y del chico, 144 o mas
+C 0x69E0 el paso de andar (0 a 3)
+C 0x69E4 en el jardin no se mueve el chico
+C 0x69E7 paso en Y
+C 0x69F2 paso en X
+C 0x69FE si delante hay algo que no se pisa
+C 0x6A01 choca
+C 0x6A08 se mueve
+C 0x6A0B Y del chico
+C 0x6A10 Y del chico menor de 167
+C 0x6A13 choca
+C 0x6A1A paso en X
+C 0x6A26 si delante hay algo que no se pisa
+C 0x6A29 choca
+C 0x6A30 se mueve
+C 0x6A33 Y del chico
+C 0x6A38 Y del chico menor de 167
+C 0x6A3B choca
+C 0x6A3E 8.8 ms
+C 0x6A41 cuenta HL hacia atras
+C 0x6A44 2.5 ms
+C 0x6A47 cuenta HL hacia atras
+C 0x6A4D 8.8 ms
+C 0x6A50 cuenta HL hacia atras
+C 0x6A53 2.5 ms
+C 0x6A56 cuenta HL hacia atras
+C 0x6A5D la letra que hay a 
+C 0x6A60 paso abierto
+C 0x6A65 la letra que hay a 
+C 0x6A68 paso abierto
+C 0x6A6C casilla de trabajo
+C 0x6A85 habitacion ya abierta
+C 0x6A8B la habitacion
+C 0x6A8E habitacion ya abierta
+C 0x6A94 la habitacion, byte alto
+C 0x6A97 habitacion ya abierta
+C 0x6AA1 10 veces
+C 0x6AA3 las llaves
+C 0x6AA7 si es 0
+C 0x6AAB apunta las llaves
+C 0x6AB0 apunta hueco de la llave
+C 0x6AB3 apunta hueco de la llave
+C 0x6AB6 (habitaciones con la puerta ya abierta)
+C 0x6ABD habitacion ya abierta
+C 0x6AC7 otra vuelta
+C 0x6ACA la habitacion
+C 0x6ACD habitacion ya abierta
+C 0x6AD0 la habitacion, byte alto
+C 0x6AD3 habitacion ya abierta
+C 0x6ADE la letra que hay a 
+C 0x6AE1 0xCE a 0xE6 y desde 0xF0 se pisa
+C 0x6AE6 la letra que hay a 
+C 0x6AE9 0xCE a 0xE6 y desde 0xF0 se pisa
+C 0x6AFF color del suelo; 0 = jardin
+C 0x6B06 Y del chico
+C 0x6B0B X del chico
+C 0x6B10 HL en puntos -> en letras 
+C 0x6B13 la letra de la copia de la pantalla en la fila L y la columna H
+C 0x6B18 soldados del jardin
+C 0x6B1C si es 0
+C 0x6B1D la fase
+C 0x6B2B vacia la lista de sprites y las banderas de los grupos
+C 0x6B37 pide una melodia
+C 0x6B3A la habitacion
+C 0x6B44 habitacion de donde sale
+C 0x6B47 habitacion de donde sale
+C 0x6B56 otra vuelta
+C 0x6B5C a donde va
+C 0x6B5F apunta la habitacion
+C 0x6B62 ventana
+C 0x6B65 ventana
+C 0x6B68 apunta donde empieza la ventana en la rejilla
+C 0x6B6D (Y del chico)
+C 0x6B71 color de la ropa
+C 0x6B7C fase que se deja
+C 0x6B7F melodia 6: la caida
+C 0x6B81 pide una melodia
+C 0x6B84 Y = 0xD1: fuera de la pantalla
+C 0x6B86 apunta Y del arma
+C 0x6B95 apunta a donde mira el chico
+C 0x6B98 los tres dibujos del chico en una direccion
+C 0x6B9C los tres sprites del chico y sus dibujos
+C 0x6B9F 25.1 ms
+C 0x6BA2 cuenta HL hacia atras
+C 0x6BAC 8 veces
+C 0x6BAF 5 veces
+C 0x6BB1 (tabla de las ocho direcciones)
+C 0x6BB4 los tres dibujos del chico en una direccion
+C 0x6BB7 los tres sprites del chico y sus dibujos
+C 0x6BBC Y
+C 0x6BBF X
+C 0x6BC2 (Y del chico)
+C 0x6BC6 Y
+C 0x6BC9 X
+C 0x6BCC Y
+C 0x6BCF X
+C 0x6BD2 Y
+C 0x6BD5 X
+C 0x6BDA apunta a donde mira el chico
+C 0x6BDF corta la lista de sprites
+C 0x6BE2 vacia la lista de sprites y las banderas de los grupos
+C 0x6BE7 (fases pisadas)
+C 0x6BEA (marcas de las fases 1 a 4)
+C 0x6BFA 4 veces
+C 0x6BFC (marcas de las fases 5 a 8)
+C 0x6C0C 4 veces
+C 0x6C0E fase que se deja
+C 0x6C16 (fases pisadas)
+C 0x6C1F fase que se deja
+C 0x6C24 la marca de una fase en el panel
+C 0x6C27 fase en la que se entra
+C 0x6C2C la marca de una fase en el panel
+C 0x6C2F fase en la que se entra
+C 0x6C34 apunta la fase
+C 0x6C39 apaga la pantalla
+C 0x6C3C monta la habitacion de nuevo y la ensena
+C 0x6C41 color del suelo; 0 = jardin
+C 0x6C44 apunta casilla de trabajo
+C 0x6C47 color del suelo
+C 0x6C4A apunta color del suelo; 0 = jardin
+C 0x6C4E (el paso de andar (0 a 3))
+C 0x6C51 apunta juego de letras: 0xC000 casa, 0xD000 jardin
+C 0x6C5A apunta juego de letras: 0xC000 casa, 0xD000 jardin
+C 0x6C5F sube los juegos de letras a los tres tercios de la pantalla y les pone el color de la fase
+C 0x6C62 el dibujo del arma elegida
+C 0x6C65 los tres sprites del chico y sus dibujos
+C 0x6C68 casilla de trabajo
+C 0x6C6C monta la habitacion de nuevo y la ensena
+C 0x6C70 apunta casilla de trabajo
+C 0x6C73 el cartel de la habitacion
+C 0x6C78 letras del panel
+C 0x6C7B letras del panel
+C 0x6C7E VRAM: fila 12, columna 4
+C 0x6C81 18 bytes
+C 0x6C84 BC bytes de HL 
+C 0x6C8A los tres sprites del chico y sus dibujos
+C 0x6C8E 256 veces
+C 0x6C90 monta la habitacion de nuevo y la ensena
+C 0x6C93 color del suelo; 0 = jardin
+C 0x6C97 si no es 0
+C 0x6C9A melodia 3: el jardin
+C 0x6C9C pide una melodia
+C 0x6CA0 melodia 5: la casa
+C 0x6CA2 pide una melodia
+C 0x6CA6 (la piel del chico)
+C 0x6CB2 3 veces
+C 0x6CB9 (marcas de las fases 5 a 8)
+C 0x6CC1 (marcas de las fases 1 a 4)
+C 0x6CCB apunta pisa la telarana
+C 0x6CD2 acarreo si esa letra no es de agujero
+C 0x6CD5 no es agujero
+C 0x6CDC acarreo si esa letra no es de agujero
+C 0x6CDF no es agujero
+C 0x6CE6 acarreo si esa letra no es de agujero
+C 0x6CE9 no es agujero
+C 0x6CF0 acarreo si esa letra no es de agujero
+C 0x6CF3 no es agujero
+C 0x6CFE la letra que hay a 
+C 0x6D03 sobre la telarana se anda a un cuarto y no se dispara
+C 0x6D3C apunta pisa la telarana
+C 0x6D4B lo quita de la tabla de objetos y del suelo
+C 0x6D4E (bolas de cristal)
+C 0x6D52 el cartel de la habitacion
+C 0x6D57 10 de fuerza
+C 0x6D59 suma A 
+C 0x6D62 lo quita de la tabla de objetos y del suelo
+C 0x6D69 lo quita de la tabla de objetos y del suelo
+C 0x6D6D 20 de fuerza
+C 0x6D6F suma A 
+C 0x6D76 apunta vueltas que le quedan sin recibir dano
+C 0x6D7E lo quita de la tabla de objetos y del suelo
+C 0x6D85 lo quita de la tabla de objetos y del suelo
+C 0x6D89 50 de fuerza
+C 0x6D8B suma A 
+C 0x6D94 lo quita de la tabla de objetos y del suelo
+C 0x6D9B lo quita de la tabla de objetos y del suelo
+C 0x6D9E (nivel del arma principal (1 a 4))
+C 0x6DA4 apunta arma elegida (0 = ninguna)
+C 0x6DA9 apunta hueco del arma principal
+C 0x6DAE apunta hueco del arma principal
+C 0x6DBD lo quita de la tabla de objetos y del suelo
+C 0x6DC0 el dibujo del arma elegida
+C 0x6DC4 (las lamparas)
+C 0x6DCA apunta hueco de la lampara
+C 0x6DCF apunta hueco de la lampara
+C 0x6DD6 lo quita de la tabla de objetos y del suelo
+C 0x6DDD lo quita de la tabla de objetos y del suelo
+C 0x6DE3 apunta lleva la cruz
+C 0x6DE8 apunta hueco de la cruz
+C 0x6DED apunta hueco de la cruz
+C 0x6DF2 apunta color de la ropa
+C 0x6DF5 apunta color del chico
+C 0x6DFC lo quita de la tabla de objetos y del suelo
+C 0x6E03 lo quita de la tabla de objetos y del suelo
+C 0x6E09 apunta lleva las gafas: se ve lo invisible
+C 0x6E0C apunta lleva las gafas: se distingue al jefe de verdad
+C 0x6E11 apunta hueco de las gafas
+C 0x6E16 apunta hueco de las gafas
+C 0x6E1D lo quita de la tabla de objetos y del suelo
+C 0x6E24 lo quita de la tabla de objetos y del suelo
+C 0x6E2A apunta tiene la bomba
+C 0x6E2F apunta hueco de la bomba
+C 0x6E34 apunta hueco de la bomba
+C 0x6E3B lo quita de la tabla de objetos y del suelo
+C 0x6E42 lo quita de la tabla de objetos y del suelo
+C 0x6E48 apunta tiene las bengalas
+C 0x6E4D apunta hueco de las bengalas
+C 0x6E52 apunta hueco de las bengalas
+C 0x6E5B lo quita de la tabla de objetos y del suelo
+C 0x6E62 lo quita de la tabla de objetos y del suelo
+C 0x6E68 apunta tiene el cuchillo
+C 0x6E6D apunta hueco del cuchillo
+C 0x6E72 apunta hueco del cuchillo
+C 0x6E7B lo quita de la tabla de objetos y del suelo
+C 0x6E82 lo quita de la tabla de objetos y del suelo
+C 0x6E85 (las llaves)
+C 0x6E8C apunta hueco de la llave
+C 0x6E91 apunta hueco de la llave
+C 0x6E9A lo quita de la tabla de objetos y del suelo
+C 0x6EA5 (Y del chico)
+C 0x6EAF HL en puntos -> en letras 
+C 0x6ED1 la habitacion
+C 0x6EE0 habitacion
+C 0x6EE9 habitacion
+C 0x6EF2 que objeto
+C 0x6EFB donde, en la rejilla
+C 0x6F04 donde, en la rejilla
+C 0x6F0D habitacion
+C 0x6F10 habitacion
+C 0x6F13 monta la habitacion de nuevo y la ensena
+C 0x6F16 se coge un objeto
+C 0x6F18 el efecto A 
+C 0x6F1C la letra que hay a 
+C 0x6F2C si es 0
+C 0x6F2F como va el arma: 0 vuela, 1 choca, 5 ha dado
+C 0x6F33 si no es 0
+C 0x6F36 arma elegida (0 = ninguna)
+C 0x6F3A si es 0
+C 0x6F4C Y del arma
+C 0x6F4F (velocidad del disparo, Y)
+C 0x6F53 apunta Y del arma
+C 0x6F56 X del arma
+C 0x6F5B apunta X del arma
+C 0x6F62 apunta como va el arma: 0 vuela, 1 choca, 5 ha dado
+C 0x6F65 arma elegida (0 = ninguna)
+C 0x6F6A arma elegida distinto de 2
+C 0x6F70 la explosion
+C 0x6F78 Y del arma menor de 10
+C 0x6F7D la explosion
+C 0x6F80 X del arma
+C 0x6F85 X del arma menor de 14
+C 0x6F8A la explosion
+C 0x6F8D color del suelo; 0 = jardin
+C 0x6F91 si no es 0
+C 0x6F94 Y del arma
+C 0x6F98 X del arma
+C 0x6F9C HL en puntos -> en letras 
+C 0x6F9F la letra de la copia de la pantalla en la fila L y la columna H
+C 0x6FA9 la explosion
+C 0x6FB3 la explosion
+C 0x6FBD la explosion
+C 0x6FC7 X del arma
+C 0x6FCB HL en puntos -> en letras 
+C 0x6FCE la letra de la copia de la pantalla en la fila L y la columna H
+C 0x6FD3 la explosion
+C 0x6FD8 la explosion
+C 0x6FE2 apunta lo que le queda al golpe
+C 0x6FE7 quita el arma del aire
+C 0x6FEE apunta hay un arma en el aire
+C 0x6FF1 1 de noche, 3 acaba de encender la lampara
+C 0x6FF6 1 de noche, 3 acaba de encender la lampara distinto de 1
+C 0x6FF9 las lamparas
+C 0x7004 apunta hueco de la lampara
+C 0x7007 apunta hueco de la lampara
+C 0x700A la copia de la pantalla
+C 0x700F apunta 1 de noche, 3 acaba de encender la lampara
+C 0x7017 apunta 1 de noche, 3 acaba de encender la lampara
+C 0x701A GRAPH o el boton 2: el arma siguiente que se tenga
+C 0x7021 apunta lo que le queda al golpe
+C 0x7028 apunta como va el arma: 0 vuela, 1 choca, 5 ha dado
+C 0x702B la explosion
+C 0x702F apunta como va el arma: 0 vuela, 1 choca, 5 ha dado
+C 0x7032 GRAPH o el boton 2: el arma siguiente que se tenga
+C 0x7035 dibujo de la explosion
+C 0x7039 si no es 0
+C 0x703B como va el arma: 0 vuela, 1 choca, 5 ha dado
+C 0x7040 como va el arma = 1
+C 0x7055 VRAM: el dibujo de sprite 0x0C
+C 0x7058 32 bytes
+C 0x705B BC bytes de HL 
+C 0x705E dibujo de la explosion
+C 0x7062 apunta dibujo de la explosion
+C 0x7069 como va el arma: 0 vuela, 1 choca, 5 ha dado
+C 0x706D apunta como va el arma: 0 vuela, 1 choca, 5 ha dado
+C 0x7071 apunta dibujo de la explosion
+C 0x7074 como va el arma: 0 vuela, 1 choca, 5 ha dado
+C 0x7079 como va el arma = 4
+C 0x707E quita el arma del aire
+C 0x7083 dibujo de la explosion
+C 0x7087 si no es 0
+C 0x7089 el arma estalla
+C 0x708B el efecto A 
+C 0x7093 apunta Y del arma
+C 0x7096 X del arma
+C 0x709B apunta X del arma
+C 0x70A2 apunta color del arma
+C 0x70A6 otra vuelta
+C 0x70AA apunta pasos que lleva volando
+C 0x70AD apunta como va el arma: 0 vuela, 1 choca, 5 ha dado
+C 0x70B0 apunta hay un arma en el aire
+C 0x70B3 Y = 0xD1: fuera de la pantalla
+C 0x70B5 apunta Y del arma
+C 0x70BA apunta color del arma
+C 0x70BD GRAPH o el boton 2: el arma siguiente que se tenga
+C 0x70C4 si no es 0
+C 0x70C7 espacio o boton 1
+C 0x70CB apretado
+C 0x70CF apunta el boton sigue apretado
+C 0x70D2 GRAPH o el boton 2: el arma siguiente que se tenga
+C 0x70D9 si no es 0
+C 0x70E0 si es 0
+C 0x70E7 si no es 0
+C 0x70E9 arma elegida (0 = ninguna)
+C 0x70EE arma elegida = 5
+C 0x70F3 apunta hay un arma en el aire
+C 0x70F6 apunta el boton sigue apretado
+C 0x70F9 arma elegida (0 = ninguna)
+C 0x70FE arma elegida = 1
+C 0x7102 arma 8: gasta una lampara y se hace la luz
+C 0x710C apunta lo que le queda al golpe
+C 0x7130 a donde mira el chico
+C 0x713C Y del chico
+C 0x7140 apunta Y del arma
+C 0x7144 X del chico
+C 0x7148 apunta X del arma
+C 0x714D apunta velocidad del disparo, Y
+C 0x7152 apunta velocidad del disparo, X
+C 0x7156 apunta pasos que lleva volando
+C 0x715E a donde mira el chico
+C 0x7169 Y del chico
+C 0x716D apunta Y del arma
+C 0x7171 X del chico
+C 0x7175 apunta X del arma
+C 0x7180 a donde mira el chico
+C 0x7194 apunta lo que le queda al golpe
+C 0x7197 Y del chico
+C 0x719A apunta Y del arma
+C 0x719D X del chico
+C 0x71A0 apunta X del arma
+C 0x71AA apunta color del arma
+C 0x71AD VRAM: el dibujo de sprite 0x0C
+C 0x71B0 32 bytes
+C 0x71B3 BC bytes de HL 
+C 0x71B7 el efecto A 
+C 0x71BC el boton
+C 0x71C2 una fila del teclado
+C 0x71CE apunta la tecla de cambiar sigue apretada
+C 0x71D2 la tecla de cambiar sigue apretada
+C 0x71D6 si no es 0
+C 0x71D9 apunta la tecla de cambiar sigue apretada
+C 0x71DC hay un arma en el aire
+C 0x71E0 si no es 0
+C 0x71E4 arma elegida (0 = ninguna)
+C 0x71ED apunta arma elegida (0 = ninguna)
+C 0x71F0 acarreo si el arma 0xC01E la tiene el chico
+C 0x71F6 9 veces
+C 0x71F9 arma elegida (0 = ninguna)
+C 0x71FD si es 0
+C 0x720C quita la interrupcion del juego
+C 0x7212 VRAM: el color de la letra 0x62, tercio 3
+C 0x7215 112 bytes
+C 0x7218 BC bytes de HL 
+C 0x721B nivel del arma principal (1 a 4)
+C 0x722B dibujo del panel
+C 0x722E dibujo del panel
+C 0x7231 apunta casilla de trabajo
+C 0x7234 dibujo del siguiente
+C 0x7237 dibujo del siguiente
+C 0x723A apunta casilla de trabajo
+C 0x723D los dibujos del arma arrojadiza de este nivel
+C 0x7241 quita la interrupcion del juego
+C 0x7255 escribe en la VRAM
+C 0x7259 16 veces
+C 0x725B engancha la interrupcion del juego
+C 0x727F arma elegida (0 = ninguna)
+C 0x7283 si es 0
+C 0x7292 las lamparas
+C 0x7296 si es 0
+C 0x7299 tiene el cuchillo
+C 0x729D si es 0
+C 0x72A0 nivel del arma principal (1 a 4)
+C 0x72A4 arma elegida (0 = ninguna)
+C 0x72AC tiene la bomba
+C 0x72B0 si es 0
+C 0x72B3 tiene las bengalas
+C 0x72B7 si es 0
+C 0x72BA casilla de trabajo
+C 0x72C1 VRAM: el dibujo de la letra 0xC0, tercio 1
+C 0x72C5 VRAM: el color de la letra 0x62, tercio 3
+C 0x72C8 16 bytes
+C 0x72CB BC bytes de la pagina 0 a la VRAM
+C 0x72CE casilla de trabajo
+C 0x72D1 VRAM: el dibujo de la letra 0x50, tercio 2
+C 0x72D5 VRAM: el dibujo de la letra 0x62, tercio 3
+C 0x72D8 16 bytes
+C 0x72DB BC bytes de la pagina 0 a la VRAM
+C 0x72DE casilla de trabajo
+C 0x72E8 VRAM: el dibujo de la letra 0xD6, tercio 1
+C 0x72F0 16 bytes
+C 0x72F3 BC bytes de la pagina 0 a la VRAM
+C 0x72FE 3 veces
+C 0x7300 casilla de trabajo
+C 0x7312 el byte de 
+C 0x731F color del suelo; 0 = jardin
+C 0x7326 escribe en la VRAM
+C 0x732D 16 veces
+C 0x7337 3 veces
+C 0x733A un byte de la pagina 0 a la VRAM
+C 0x7345 el byte de 
+C 0x7349 escribe en la VRAM
+C 0x7393 vueltas que le quedan sin recibir dano
+C 0x7397 (color del chico)
+C 0x73A0 apunta vueltas que le quedan sin recibir dano
+C 0x73B3 color de la ropa
+C 0x73C0 10 de dano
+C 0x73C9 10 de dano
+C 0x73D2 20 de dano
+C 0x73DB crias
+C 0x73E4 tijera
+C 0x73ED hacha
+C 0x73F6 no hace dano
+C 0x73FF 20 de dano
+C 0x7408 20 de dano
+C 0x7411 no quita de golpe
+C 0x741A 25 de dano
+C 0x7423 20 de dano
+C 0x742C 30 de dano
+C 0x7435 50 de dano
+C 0x743E 100 de dano
+C 0x744C tocarle es el final
+C 0x7454 100 de dano y otros 100; 500 puntos
+C 0x745B 100 de dano
+C 0x745F sprites de los murcielagos
+C 0x7474 el arma en el aire contra el recuadro DE-BC
+C 0x747A Y = 0xD1: fuera de la pantalla
+C 0x747F apunta como va el arma: 0 vuela, 1 choca, 5 ha dado
+C 0x7483 5 puntos
+C 0x7486 suma HL puntos
+C 0x748A el chico contra el recuadro DE-BC
+C 0x748D -10 de fuerza
+C 0x748F golpe
+C 0x7492 el sprite siguiente
+C 0x7497 10 veces
+C 0x7499 sprites de los murcielagos
+C 0x749F el sprite siguiente
+C 0x74A2 Y = 0xD1: fuera de la pantalla
+C 0x74A7 10 veces
+C 0x74AA apunta banderas de los grupos
+C 0x74AD un enemigo cae
+C 0x74AF el efecto A 
+C 0x74B3 se ha acabado un grupo
+C 0x74B6 sprites de los ratones
+C 0x74DF el arma en el aire contra el recuadro DE-BC
+C 0x74E2 no le ha dado
+C 0x74E5 Y = 0xD1: fuera de la pantalla
+C 0x74EA apunta como va el arma: 0 vuela, 1 choca, 5 ha dado
+C 0x74EE 5 puntos
+C 0x74F1 suma HL puntos
+C 0x74F5 el chico contra el recuadro DE-BC
+C 0x74F8 -10 de fuerza
+C 0x74FA golpe
+C 0x74FD el sprite siguiente
+C 0x7502 4 veces
+C 0x7504 sprites de los ratones
+C 0x750A el sprite siguiente
+C 0x750D Y = 0xD1: fuera de la pantalla
+C 0x7512 4 veces
+C 0x7515 apunta ratones
+C 0x7518 un enemigo cae
+C 0x751A el efecto A 
+C 0x751D suceso 2: los ratones
+C 0x751F se ha acabado un grupo
+C 0x7522 sprites de la calavera
+C 0x7526 Y
+C 0x7529 X
+C 0x7536 el arma en el aire contra el recuadro DE-BC
+C 0x7539 no le ha dado
+C 0x753C (como va el arma: 0 vuela, 1 choca, 5 ha dado)
+C 0x753F el arma estalla ahi
+C 0x7542 aguante de la calavera
+C 0x7546 apunta aguante de la calavera
+C 0x754C el chico contra el recuadro DE-BC
+C 0x754F -20 de fuerza
+C 0x7551 golpe
+C 0x7555 sprites de la calavera
+C 0x7559 Y
+C 0x755F X
+C 0x7565 diez trozos en los sprites y doce estallidos alrededor
+C 0x7568 sprites de la calavera
+C 0x756C fuera de la pantalla
+C 0x7570 fuera de la pantalla
+C 0x7575 apunta calavera
+C 0x7578 40 puntos
+C 0x757B suma HL puntos
+C 0x757E un enemigo cae
+C 0x7580 el efecto A 
+C 0x7583 suceso 4: la calavera
+C 0x7585 se ha acabado un grupo
+C 0x7588 sprites de los murcielagos del esqueleto
+C 0x759D el arma en el aire contra el recuadro DE-BC
+C 0x75A0 no le ha dado
+C 0x75A3 Y = 0xD1: fuera de la pantalla
+C 0x75A8 apunta como va el arma: 0 vuela, 1 choca, 5 ha dado
+C 0x75AC 5 puntos
+C 0x75AF suma HL puntos
+C 0x75B3 el chico contra el recuadro DE-BC
+C 0x75B6 -5 de fuerza
+C 0x75B8 golpe
+C 0x75BB el sprite siguiente
+C 0x75C0 4 veces
+C 0x75C2 sprites del esqueleto
+C 0x75C6 Y
+C 0x75C9 X
+C 0x75D6 el arma en el aire contra el recuadro DE-BC
+C 0x75D9 no le ha dado
+C 0x75DC (como va el arma: 0 vuela, 1 choca, 5 ha dado)
+C 0x75DF el arma estalla ahi
+C 0x75E2 aguante del esqueleto
+C 0x75E6 apunta aguante del esqueleto
+C 0x75EC el chico contra el recuadro DE-BC
+C 0x75EF -15 de fuerza
+C 0x75F1 golpe
+C 0x75F5 sprites del esqueleto
+C 0x75F9 Y
+C 0x75FF X
+C 0x7605 diez trozos en los sprites y doce estallidos alrededor
+C 0x7608 sprites del esqueleto
+C 0x760C fuera de la pantalla
+C 0x7610 fuera de la pantalla
+C 0x7614 sprites de los murcielagos del esqueleto
+C 0x7618 fuera de la pantalla
+C 0x761C fuera de la pantalla
+C 0x7620 fuera de la pantalla
+C 0x7624 fuera de la pantalla
+C 0x7629 apunta esqueleto
+C 0x762C 30 puntos
+C 0x762F suma HL puntos
+C 0x7632 un enemigo cae
+C 0x7634 el efecto A 
+C 0x7637 suceso 6: el esqueleto
+C 0x7639 se ha acabado un grupo
+C 0x763C sprites de las tijeras
+C 0x7643 Y
+C 0x7646 X
+C 0x7653 el arma en el aire contra el recuadro DE-BC
+C 0x7656 no le ha dado
+C 0x7659 Y = 0xD1: fuera de la pantalla
+C 0x765B Y
+C 0x7660 apunta como va el arma: 0 vuela, 1 choca, 5 ha dado
+C 0x7663 5 puntos
+C 0x7666 suma HL puntos
+C 0x7669 el chico contra el recuadro DE-BC
+C 0x766C -4 de fuerza
+C 0x766E golpe
+C 0x7671 el sprite siguiente
+C 0x7677 3 veces
+C 0x7679 sprites del de las tijeras
+C 0x767D Y
+C 0x7680 X
+C 0x768D el arma en el aire contra el recuadro DE-BC
+C 0x7690 no le ha dado
+C 0x7693 (como va el arma: 0 vuela, 1 choca, 5 ha dado)
+C 0x7696 el arma estalla ahi
+C 0x7699 aguante del de las tijeras
+C 0x769D apunta aguante del de las tijeras
+C 0x76A3 el chico contra el recuadro DE-BC
+C 0x76A6 -20 de fuerza
+C 0x76A8 golpe
+C 0x76AC sprites del de las tijeras
+C 0x76B0 Y
+C 0x76B6 X
+C 0x76BC diez trozos en los sprites y doce estallidos alrededor
+C 0x76BF sprites de las tijeras
+C 0x76C3 fuera de la pantalla
+C 0x76C7 fuera de la pantalla
+C 0x76CB fuera de la pantalla
+C 0x76CF sprites del de las tijeras
+C 0x76D3 fuera de la pantalla
+C 0x76D7 fuera de la pantalla
+C 0x76DC apunta el de las tijeras
+C 0x76DF 50 puntos
+C 0x76E2 suma HL puntos
+C 0x76E5 un enemigo cae
+C 0x76E7 el efecto A 
+C 0x76EA suceso 8: el de las tijeras
+C 0x76EC se ha acabado un grupo
+C 0x76EF sprite del hacha
+C 0x76F3 Y
+C 0x76F6 X
+C 0x7703 el arma en el aire contra el recuadro DE-BC
+C 0x7706 no le ha dado
+C 0x7709 Y = 0xD1: fuera de la pantalla
+C 0x770B Y
+C 0x7710 apunta como va el arma: 0 vuela, 1 choca, 5 ha dado
+C 0x7713 5 puntos
+C 0x7716 suma HL puntos
+C 0x7719 el chico contra el recuadro DE-BC
+C 0x771C -8 de fuerza
+C 0x771E golpe
+C 0x7721 sprites del del hacha
+C 0x7725 Y
+C 0x7728 X
+C 0x7735 el arma en el aire contra el recuadro DE-BC
+C 0x7738 no le ha dado
+C 0x773B (como va el arma: 0 vuela, 1 choca, 5 ha dado)
+C 0x773E el arma estalla ahi
+C 0x7741 aguante del del hacha
+C 0x7745 apunta aguante del del hacha
+C 0x774B el chico contra el recuadro DE-BC
+C 0x774E -20 de fuerza
+C 0x7750 golpe
+C 0x7754 sprites del del hacha
+C 0x7758 Y
+C 0x775E X
+C 0x7764 diez trozos en los sprites y doce estallidos alrededor
+C 0x7767 sprite del hacha
+C 0x776B fuera de la pantalla
+C 0x776F sprites del del hacha
+C 0x7773 fuera de la pantalla
+C 0x7777 fuera de la pantalla
+C 0x777C apunta el del hacha
+C 0x777F 50 puntos
+C 0x7782 suma HL puntos
+C 0x7785 un enemigo cae
+C 0x7787 el efecto A 
+C 0x778A suceso 10: el del hacha
+C 0x778C se ha acabado un grupo
+C 0x778F sprites del pez espada
+C 0x7793 Y
+C 0x7796 X
+C 0x77A3 el arma en el aire contra el recuadro DE-BC
+C 0x77A6 no le ha dado
+C 0x77A7 (como va el arma: 0 vuela, 1 choca, 5 ha dado)
+C 0x77AA el arma estalla ahi
+C 0x77AD aguante del pez espada
+C 0x77B1 apunta aguante del pez espada
+C 0x77B5 sprites del pez espada
+C 0x77B9 Y
+C 0x77BF X
+C 0x77C5 diez trozos en los sprites y doce estallidos alrededor
+C 0x77C8 sprites del pez espada
+C 0x77CC color
+C 0x77D6 apunta vueltas que les quedan a los enemigos parados
+C 0x77D9 fuera de la pantalla
+C 0x77DD fuera de la pantalla
+C 0x77E1 fuera de la pantalla
+C 0x77E5 fuera de la pantalla
+C 0x77EA apunta pez espada
+C 0x77ED 50 puntos
+C 0x77F0 suma HL puntos
+C 0x77F3 un enemigo cae
+C 0x77F5 el efecto A 
+C 0x77F8 suceso 12: el pez espada
+C 0x77FA se ha acabado un grupo
+C 0x77FD sprites de los escorpiones
+C 0x7801 (aguante de los escorpiones)
+C 0x7808 Y
+C 0x780B X
+C 0x7818 el arma en el aire contra el recuadro DE-BC
+C 0x781B no le ha dado
+C 0x781E (como va el arma: 0 vuela, 1 choca, 5 ha dado)
+C 0x7821 el arma estalla ahi
+C 0x782B uno menos
+C 0x782E el chico contra el recuadro DE-BC
+C 0x7831 -20 de fuerza
+C 0x7833 golpe
+C 0x7836 el siguiente: dos sprites
+C 0x783E 4 veces
+C 0x7840 sprites de los escorpiones
+C 0x7844 el siguiente: dos sprites
+C 0x7849 Y
+C 0x784C esta fuera de la pantalla?
+C 0x784E no: esta a la vista
+C 0x7851 4 veces
+C 0x7854 apunta escorpiones
+C 0x7857 suceso 14: los escorpiones
+C 0x7859 se ha acabado un grupo
+C 0x785C fuera de la pantalla
+C 0x7860 fuera de la pantalla
+C 0x7864 20 puntos
+C 0x7867 suma HL puntos
+C 0x786A un enemigo cae
+C 0x786C el efecto A 
+C 0x7870 sprites de la arana
+C 0x7874 Y
+C 0x7877 X
+C 0x7884 el arma en el aire contra el recuadro DE-BC
+C 0x7887 no le ha dado
+C 0x788A (como va el arma: 0 vuela, 1 choca, 5 ha dado)
+C 0x788D el arma estalla ahi
+C 0x7890 aguante de la arana
+C 0x7894 apunta aguante de la arana
+C 0x789A el chico contra el recuadro DE-BC
+C 0x789D no se tocan
+C 0x78A0 apunta la arana se retira
+C 0x78A3 -20 de fuerza
+C 0x78A5 golpe
+C 0x78A9 sprites de la arana
+C 0x78AD Y
+C 0x78B3 X
+C 0x78B9 diez trozos en los sprites y doce estallidos alrededor
+C 0x78BC sprites de la arana
+C 0x78C0 fuera de la pantalla
+C 0x78C4 fuera de la pantalla
+C 0x78C9 apunta arana
+C 0x78CC 40 puntos
+C 0x78CF suma HL puntos
+C 0x78D2 un enemigo cae
+C 0x78D4 el efecto A 
+C 0x78D7 suceso 16: la arana
+C 0x78D9 se ha acabado un grupo
+C 0x78DC sprite de la mano
+C 0x78E0 Y
+C 0x78E3 X
+C 0x78F0 dibujo
+C 0x78FF el arma en el aire contra el recuadro DE-BC
+C 0x7902 no le ha dado
+C 0x7905 (como va el arma: 0 vuela, 1 choca, 5 ha dado)
+C 0x7908 el arma estalla ahi
+C 0x790B aguante de la mano
+C 0x790F apunta aguante de la mano
+C 0x791D el chico contra el recuadro DE-BC
+C 0x7920 no se tocan
+C 0x7923 cuanto lleva agarrada la mano
+C 0x7927 si no es 0
+C 0x792C apunta cuanto lleva agarrada la mano
+C 0x792F contador de vueltas
+C 0x7934 -1 de fuerza
+C 0x7936 suma A 
+C 0x7939 a donde mira el chico
+C 0x793D la mano
+C 0x7943 apunta la mano
+C 0x7946 cuanto lleva agarrada la mano
+C 0x794A apunta cuanto lleva agarrada la mano
+C 0x7954 apunta cuanto lleva agarrada la mano
+C 0x7959 apunta cuanto lleva agarrada la mano
+C 0x795C fuera de la pantalla
+C 0x7962 apunta la mano
+C 0x7965 10 puntos
+C 0x7968 suma HL puntos
+C 0x796C sprites de los soldados
+C 0x7973 Y
+C 0x7976 X
+C 0x7983 el arma en el aire contra el recuadro DE-BC
+C 0x7986 no le ha dado
+C 0x798B apunta como va el arma: 0 vuela, 1 choca, 5 ha dado
+C 0x798E Y = 0xD1: fuera de la pantalla
+C 0x7990 Y
+C 0x7993 Y del segundo sprite
+C 0x7996 Y del tercero
+C 0x7999 20 puntos
+C 0x799C suma HL puntos
+C 0x79A1 un enemigo cae
+C 0x79A3 el efecto A 
+C 0x79A8 el chico contra el recuadro DE-BC
+C 0x79AB -25 de fuerza
+C 0x79AD golpe
+C 0x79B0 el siguiente: tres sprites
+C 0x79B6 4 veces
+C 0x79B8 sprites de las balas
+C 0x79BF Y
+C 0x79C2 X
+C 0x79CF el arma en el aire contra el recuadro DE-BC
+C 0x79D2 no le ha dado
+C 0x79D7 apunta como va el arma: 0 vuela, 1 choca, 5 ha dado
+C 0x79DA Y = 0xD1: fuera de la pantalla
+C 0x79DC Y
+C 0x79DF 1 puntos
+C 0x79E2 suma HL puntos
+C 0x79E5 el chico contra el recuadro DE-BC
+C 0x79E8 -10 de fuerza
+C 0x79EA golpe
+C 0x79ED el sprite siguiente
+C 0x79F3 4 veces
+C 0x79F6 sprites del duende
+C 0x79FA Y
+C 0x79FD X
+C 0x7A0A el arma en el aire contra el recuadro DE-BC
+C 0x7A0D no le ha dado
+C 0x7A13 apunta como va el arma: 0 vuela, 1 choca, 5 ha dado
+C 0x7A16 aguante del duende
+C 0x7A1A apunta aguante del duende
+C 0x7A1D la fuerza que le queda al jefe
+C 0x7A20 se acabo su aguante
+C 0x7A23 el chico contra el recuadro DE-BC
+C 0x7A26 -20 de fuerza
+C 0x7A28 golpe
+C 0x7A2C sprites del duende
+C 0x7A30 Y
+C 0x7A36 X
+C 0x7A3C diez trozos en los sprites y doce estallidos alrededor
+C 0x7A3F Y = 0xD1: fuera de la pantalla
+C 0x7A41 Y
+C 0x7A44 Y del segundo sprite
+C 0x7A47 Y del tercero
+C 0x7A4A sprite de la mano
+C 0x7A4E Y
+C 0x7A52 apunta la mano
+C 0x7A55 apunta duende
+C 0x7A58 75 puntos
+C 0x7A5B suma HL puntos
+C 0x7A5E un enemigo cae
+C 0x7A60 el efecto A 
+C 0x7A63 suceso 22: el duende
+C 0x7A65 se ha acabado un grupo
+C 0x7A69 los disparos de los jefes
+C 0x7A6C sprites de los calvos
+C 0x7A72 Y
+C 0x7A75 X
+C 0x7A88 cual es el de verdad
+C 0x7A8F arma elegida (0 = ninguna)
+C 0x7A94 arma elegida distinto de 7
+C 0x7A97 el arma en el aire contra el recuadro DE-BC
+C 0x7A9A no le ha dado
+C 0x7A9D (como va el arma: 0 vuela, 1 choca, 5 ha dado)
+C 0x7AA0 el arma estalla ahi
+C 0x7AA3 aguante del calvo
+C 0x7AA7 apunta aguante del calvo
+C 0x7AAA la fuerza que le queda al jefe
+C 0x7AAD se acabo su aguante
+C 0x7AB0 el chico contra el recuadro DE-BC
+C 0x7AB3 -30 de fuerza
+C 0x7AB5 golpe
+C 0x7AB8 el siguiente: tres sprites
+C 0x7AC5 sprites de los calvos
+C 0x7AC9 cual es el de verdad
+C 0x7ADB Y
+C 0x7AE1 X
+C 0x7AE7 diez trozos en los sprites y doce estallidos alrededor
+C 0x7AEB sprites de los calvos
+C 0x7AF1 el sprite siguiente
+C 0x7AF4 Y = 0xD1: fuera de la pantalla
+C 0x7AF6 Y
+C 0x7AFB 12 veces
+C 0x7AFD sprites de los disparos
+C 0x7B03 Y
+C 0x7B08 4 veces
+C 0x7B0B apunta los calvos
+C 0x7B0E apunta los disparos del jefe
+C 0x7B11 200 puntos
+C 0x7B14 suma HL puntos
+C 0x7B17 un enemigo cae
+C 0x7B19 el efecto A 
+C 0x7B1C suceso 24: los calvos
+C 0x7B1E se ha acabado un grupo
+C 0x7B21 sprites de los peludos
+C 0x7B27 Y
+C 0x7B2A X
+C 0x7B41 cual es el de verdad
+C 0x7B48 arma elegida (0 = ninguna)
+C 0x7B4D arma elegida distinto de 6
+C 0x7B50 el arma en el aire contra el recuadro DE-BC
+C 0x7B53 no le ha dado
+C 0x7B56 (como va el arma: 0 vuela, 1 choca, 5 ha dado)
+C 0x7B59 el arma estalla ahi
+C 0x7B5C aguante del peludo
+C 0x7B60 apunta aguante del peludo
+C 0x7B63 la fuerza que le queda al jefe
+C 0x7B66 se acabo su aguante
+C 0x7B69 el chico contra el recuadro DE-BC
+C 0x7B6C -50 de fuerza
+C 0x7B6E golpe
+C 0x7B71 el siguiente: cuatro sprites
+C 0x7B7E cual es el de verdad
+C 0x7B81 sprites de los peludos
+C 0x7B92 Y
+C 0x7B98 X
+C 0x7B9E diez trozos en los sprites y doce estallidos alrededor
+C 0x7BA2 sprites de los peludos
+C 0x7BA8 el sprite siguiente
+C 0x7BAB Y = 0xD1: fuera de la pantalla
+C 0x7BAD Y
+C 0x7BB2 16 veces
+C 0x7BB5 apunta los peludos
+C 0x7BB8 250 puntos
+C 0x7BBB suma HL puntos
+C 0x7BBE un enemigo cae
+C 0x7BC0 el efecto A 
+C 0x7BC3 suceso 26: los peludos
+C 0x7BC5 se ha acabado un grupo
+C 0x7BC8 los disparos de los jefes
+C 0x7BCB sprites de Big Ben
+C 0x7BCF Y
+C 0x7BD2 X
+C 0x7BDF arma elegida (0 = ninguna)
+C 0x7BE4 arma elegida distinto de 5
+C 0x7BE7 el arma en el aire contra el recuadro DE-BC
+C 0x7BEA no le ha dado
+C 0x7BED (como va el arma: 0 vuela, 1 choca, 5 ha dado)
+C 0x7BF0 el arma estalla ahi
+C 0x7BF3 aguante de Big Ben
+C 0x7BF7 apunta aguante de Big Ben
+C 0x7BFA la fuerza que le queda al jefe
+C 0x7BFD se acabo su aguante
+C 0x7C00 el chico contra el recuadro DE-BC
+C 0x7C03 -100 de fuerza
+C 0x7C05 golpe
+C 0x7C09 sprites de Big Ben
+C 0x7C0D Y
+C 0x7C13 X
+C 0x7C19 diez trozos en los sprites y doce estallidos alrededor
+C 0x7C1C sprites de Big Ben
+C 0x7C22 el sprite siguiente
+C 0x7C25 Y = 0xD1: fuera de la pantalla
+C 0x7C27 Y
+C 0x7C2C 8 veces
+C 0x7C2E sprites de los disparos
+C 0x7C34 Y
+C 0x7C39 4 veces
+C 0x7C3C apunta Big Ben
+C 0x7C3F apunta los disparos del jefe
+C 0x7C42 1000 puntos
+C 0x7C45 suma HL puntos
+C 0x7C48 un enemigo cae
+C 0x7C4A el efecto A 
+C 0x7C4D suceso 28: Big Ben
+C 0x7C4F se ha acabado un grupo
+C 0x7C52 sprites de Jimmy
+C 0x7C56 Y
+C 0x7C59 X
+C 0x7C66 el arma en el aire contra el recuadro DE-BC
+C 0x7C69 no le ha dado
+C 0x7C6C (como va el arma: 0 vuela, 1 choca, 5 ha dado)
+C 0x7C6F el arma estalla ahi
+C 0x7C74 el chico contra el recuadro DE-BC
+C 0x7C77 no se tocan
+C 0x7C7A apunta fin de la escena, o ha tocado a Jimmy
+C 0x7C7E fuera de la pantalla
+C 0x7C82 fuera de la pantalla
+C 0x7C86 fuera de la pantalla
+C 0x7C8A un enemigo cae
+C 0x7C8C el efecto A 
+C 0x7C94 los disparos de los jefes
+C 0x7C97 sprites del tanque verde
+C 0x7C9B Y
+C 0x7C9E X
+C 0x7CAB el arma en el aire contra el recuadro DE-BC
+C 0x7CAE no le ha dado
+C 0x7CB1 (como va el arma: 0 vuela, 1 choca, 5 ha dado)
+C 0x7CB4 el arma estalla ahi
+C 0x7CB7 aguante del tanque
+C 0x7CBB apunta aguante del tanque
+C 0x7CC1 el chico contra el recuadro DE-BC
+C 0x7CC4 no se tocan
+C 0x7CC5 -100 de fuerza
+C 0x7CC7 golpe
+C 0x7CCA -100 de fuerza
+C 0x7CCC suma A 
+C 0x7CD0 sprites del tanque verde
+C 0x7CD4 Y
+C 0x7CDA X
+C 0x7CE0 diez trozos en los sprites y doce estallidos alrededor
+C 0x7CE3 sprites del tanque verde
+C 0x7CE9 el sprite siguiente
+C 0x7CEC Y = 0xD1: fuera de la pantalla
+C 0x7CEE Y
+C 0x7CF3 6 veces
+C 0x7CF5 sprites de los disparos
+C 0x7CFB Y
+C 0x7D00 4 veces
+C 0x7D03 apunta tanque verde
+C 0x7D06 apunta los disparos del jefe
+C 0x7D09 500 puntos
+C 0x7D0C suma HL puntos
+C 0x7D0F un enemigo cae
+C 0x7D11 el efecto A 
+C 0x7D18 los disparos de los jefes
+C 0x7D1B sprites del tanque gris
+C 0x7D1F Y
+C 0x7D22 X
+C 0x7D33 el arma en el aire contra el recuadro DE-BC
+C 0x7D36 no le ha dado
+C 0x7D39 (como va el arma: 0 vuela, 1 choca, 5 ha dado)
+C 0x7D3C el arma estalla ahi
+C 0x7D3F aguante del tanque
+C 0x7D43 apunta aguante del tanque
+C 0x7D49 el chico contra el recuadro DE-BC
+C 0x7D4C no se tocan
+C 0x7D4D -100 de fuerza
+C 0x7D4F golpe
+C 0x7D53 sprites del tanque gris
+C 0x7D57 Y
+C 0x7D5D X
+C 0x7D63 diez trozos en los sprites y doce estallidos alrededor
+C 0x7D66 sprites del tanque gris
+C 0x7D6C el sprite siguiente
+C 0x7D6F Y = 0xD1: fuera de la pantalla
+C 0x7D71 Y
+C 0x7D76 6 veces
+C 0x7D78 sprites de los disparos
+C 0x7D7E Y
+C 0x7D83 4 veces
+C 0x7D86 apunta tanque gris
+C 0x7D89 apunta los disparos del jefe
+C 0x7D8C 500 puntos
+C 0x7D8F suma HL puntos
+C 0x7D92 un enemigo cae
+C 0x7D94 el efecto A 
+C 0x7D97 sprites de los disparos
+C 0x7D9E Y
+C 0x7DA1 X
+C 0x7DAE el arma en el aire contra el recuadro DE-BC
+C 0x7DB1 no le ha dado
+C 0x7DB6 apunta como va el arma: 0 vuela, 1 choca, 5 ha dado
+C 0x7DB9 el chico contra el recuadro DE-BC
+C 0x7DBC -20 de fuerza
+C 0x7DBE golpe
+C 0x7DC2 el siguiente: dos sprites
+C 0x7DC7 4 veces
+C 0x7DD2 Y del chico
+C 0x7DE6 HL en puntos -> en letras 
+C 0x7DE9 la letra de la copia de la pantalla en la fila L y la columna H
+C 0x7E00 HL en puntos -> en letras 
+C 0x7E03 la letra de la copia de la pantalla en la fila L y la columna H
+C 0x7E1A HL en puntos -> en letras 
+C 0x7E1D la letra de la copia de la pantalla en la fila L y la columna H
+C 0x7E34 HL en puntos -> en letras 
+C 0x7E37 la letra de la copia de la pantalla en la fila L y la columna H
+C 0x7E48 apunta segundo sprite del chico
+C 0x7E4B apunta tercer sprite del chico
+C 0x7E4E los tres sprites del chico y sus dibujos
+C 0x7E52 suma A 
+C 0x7E58 apunta vueltas que le quedan sin recibir dano
+C 0x7E5D la voz
+C 0x7E6C numero al azar en HL
+C 0x7E70 un numero al azar
+C 0x7E83 otra vuelta
+C 0x7E9D si no es 0
+C 0x7EA4 si es 0
+C 0x7EA7 apunta casilla de trabajo
+C 0x7EAB apunta casilla de trabajo
+C 0x7EAF Y del arma
+C 0x7EB3 X del arma
+C 0x7EB9 arma elegida (0 = ninguna)
+C 0x7ED7 casilla de trabajo
+C 0x7EDB casilla de trabajo
+C 0x7EE9 casilla de trabajo
+C 0x7EED casilla de trabajo
+C 0x7F00 arma elegida (0 = ninguna)
+C 0x7F44 si es 0
+C 0x7F49 apunta vueltas que le quedan sin recibir dano
+C 0x7F4C otra vuelta
+C 0x7F4F apunta casilla de trabajo
+C 0x7F53 apunta casilla de trabajo
+C 0x7F57 Y del chico
+C 0x7F5D X del chico
+C 0x7F6D si dos recuadros se tocan
+C 0x7F70 (lista de sprites de los enemigos)
+C 0x7F7E un numero al azar
+C 0x7F99 apunta como va el arma: 0 vuela, 1 choca, 5 ha dado
+C 0x7F9D la explosion
+C 0x7FA0 contador de cuadros
+C 0x7FA4 contador de cuadros
+C 0x7FAB 12 veces
+C 0x7FB1 10 veces
+C 0x7FB9 apunta casilla de trabajo
+C 0x7FBC apunta casilla de trabajo
+C 0x7FC2 (casilla de trabajo)
+C 0x7FCD otra vuelta
+C 0x7FD7 otra vuelta
+C 0x7FE1 escribe en la VRAM
+C 0x7FE7 escribe en la VRAM
+C 0x7FEA (casilla de trabajo)
+C 0x7FEF escribe en la VRAM
+C 0x7FF5 escribe en la VRAM
+C 0x7FFB escribe en la VRAM
+C 0x8001 escribe en la VRAM
+C 0x8007 escribe en la VRAM
+C 0x8020 lleva la cruz
+C 0x804B (la fuerza, decenas y unidades)
+C 0x8055 en BCD
+C 0x805D en BCD
+C 0x806B en BCD
+C 0x8070 en BCD
+C 0x807C (la fuerza, centenas)
+C 0x8084 apunta las cifras de la fuerza
+C 0x8093 a cifra
+C 0x8095 apunta las cifras de la fuerza
+C 0x809B a cifra
+C 0x809D apunta las cifras de la fuerza
+C 0x80A3 (las cifras de la fuerza)
+C 0x80A9 quita la interrupcion del juego
+C 0x80AC copia a la VRAM
+C 0x80AF engancha la interrupcion del juego
+C 0x80B2 (la fuerza, centenas)
+C 0x80C1 apunta se ha quedado sin fuerza
+C 0x80D2 (casilla de trabajo)
+C 0x80E1 otra vuelta
+C 0x80E4 cifras altas
+C 0x80F4 otra vuelta
+C 0x8102 otra vuelta
+C 0x8105 cifras de en medio
+C 0x8115 otra vuelta
+C 0x811A cifras bajas
+C 0x811D los puntos, cifras bajas
+C 0x8120 cifras bajas
+C 0x8123 en BCD
+C 0x8124 apunta los puntos, cifras bajas
+C 0x8127 los puntos, cifras de en medio
+C 0x812A cifras de en medio
+C 0x812D en BCD
+C 0x812E apunta los puntos, cifras de en medio
+C 0x8131 los puntos, cifras altas
+C 0x8134 cifras altas
+C 0x8137 en BCD
+C 0x8138 apunta los puntos, cifras altas
+C 0x813B (el TOP, cifras altas)
+C 0x813F los puntos, cifras altas
+C 0x8142 cifras altas
+C 0x814E los puntos, cifras de en medio
+C 0x8151 cifras de en medio
+C 0x815D los puntos, cifras bajas
+C 0x8160 cifras bajas
+C 0x8169 cifras altas
+C 0x816C los puntos, cifras de en medio
+C 0x816F cifras de en medio
+C 0x8172 los puntos, cifras bajas
+C 0x8175 cifras bajas
+C 0x8178 (el TOP, cifras altas)
+C 0x817B (las cifras del TOP)
+C 0x817E tres bytes en BCD -> cinco cifras
+C 0x8181 (los puntos, cifras altas)
+C 0x8184 (las cifras de los puntos)
+C 0x8187 tres bytes en BCD -> cinco cifras
+C 0x818A quita la interrupcion del juego
+C 0x818D (las cifras del TOP)
+C 0x8190 VRAM: fila 2, columna 26
+C 0x8193 5 bytes
+C 0x8196 copia a la VRAM
+C 0x8199 (las cifras de los puntos)
+C 0x819C VRAM: fila 4, columna 26
+C 0x819F 5 bytes
+C 0x81A2 copia a la VRAM
+C 0x81A5 engancha la interrupcion del juego
+C 0x81B2 a cifra
+C 0x81C4 a cifra
+C 0x81CB a cifra
+C 0x81D0 2 veces
+C 0x81D3 (la hora de la casa)
+C 0x81D7 los minutos
+C 0x81DB en BCD
+C 0x81E1 los minutos
+C 0x81E7 los minutos
+C 0x81EB la hora
+C 0x81EF en BCD
+C 0x81F5 la hora
+C 0x81FB la hora
+C 0x8202 (las cifras del reloj)
+C 0x8205 (la hora de la casa)
+C 0x8209 la hora
+C 0x8212 a cifra
+C 0x8216 la hora
+C 0x821B a cifra
+C 0x8222 los minutos
+C 0x822B a cifra
+C 0x822F los minutos
+C 0x8234 a cifra
+C 0x8237 (las cifras del reloj)
+C 0x823A VRAM: fila 22, columna 26
+C 0x823D 5 bytes
+C 0x8240 copia a la VRAM
+C 0x8261 lo escribe en el PSG
+C 0x8265 10 veces
+C 0x8284 el byte de 
+C 0x8291 otra vuelta
+C 0x82AC otra vuelta
+C 0x8303 1 de noche, 3 acaba de encender la lampara
+C 0x8307 si no es 0
+C 0x8308 la hora de la casa
+C 0x830D la hora de la casa distinto de 34
+C 0x8310 apunta 1 de noche, 3 acaba de encender la lampara
+C 0x8313 los enemigos de la habitacion ya estan puestos
+C 0x8318 apunta los enemigos de la habitacion ya estan puestos
+C 0x831B sesenta apagones de pantalla
+C 0x831E pinta de negro las letras de la casa
+C 0x8322 apunta los enemigos de la habitacion ya estan puestos
+C 0x8328 interrupciones, hasta 60: un minuto de la casa
+C 0x832C apaga la pantalla
+C 0x832F interrupciones, hasta 60: un minuto de la casa
+C 0x8336 enciende la pantalla
+C 0x8339 interrupciones, hasta 60: un minuto de la casa
+C 0x8343 quita la interrupcion del juego
+C 0x8346 VRAM: el color de la letra 0x00, tercio 1
+C 0x8349 384 bytes
+C 0x834E rellena la VRAM
+C 0x8351 VRAM: el color de la letra 0x70, tercio 1
+C 0x8354 752 bytes
+C 0x8359 rellena la VRAM
+C 0x835C VRAM: el color de la letra 0xE6, tercio 1
+C 0x835F 208 bytes
+C 0x8364 rellena la VRAM
+C 0x8369 VRAM: el color de la letra 0xCE, tercio 1
+C 0x836C lee la VRAM
+C 0x837A escribe en la VRAM
+C 0x837E 192 veces
+C 0x8380 VRAM: el color de la letra 0x00, tercio 2
+C 0x8383 384 bytes
+C 0x8388 rellena la VRAM
+C 0x838B VRAM: el color de la letra 0x70, tercio 2
+C 0x838E 752 bytes
+C 0x8393 rellena la VRAM
+C 0x8396 VRAM: el color de la letra 0xE6, tercio 2
+C 0x8399 208 bytes
+C 0x839E rellena la VRAM
+C 0x83A3 VRAM: el color de la letra 0xCE, tercio 2
+C 0x83A6 lee la VRAM
+C 0x83B4 escribe en la VRAM
+C 0x83B8 192 veces
+C 0x83BA VRAM: el color de la letra 0x00, tercio 3
+C 0x83BD 384 bytes
+C 0x83C2 rellena la VRAM
+C 0x83C5 VRAM: el color de la letra 0x70, tercio 3
+C 0x83C8 752 bytes
+C 0x83CD rellena la VRAM
+C 0x83D0 VRAM: el color de la letra 0xE6, tercio 3
+C 0x83D3 208 bytes
+C 0x83D8 rellena la VRAM
+C 0x83DD VRAM: el color de la letra 0xCE, tercio 3
+C 0x83E0 lee la VRAM
+C 0x83EE escribe en la VRAM
+C 0x83F2 192 veces
+C 0x83F4 engancha la interrupcion del juego
+C 0x83F8 1 de noche, 3 acaba de encender la lampara
+C 0x83FC si es 0
+C 0x8403 apunta 1 de noche, 3 acaba de encender la lampara
+C 0x840D la hora de la casa distinto de 4
+C 0x840E 1 de noche, 3 acaba de encender la lampara
+C 0x8413 apunta 1 de noche, 3 acaba de encender la lampara
+C 0x841A los enemigos de la habitacion ya estan puestos
+C 0x841F apunta los enemigos de la habitacion ya estan puestos
+C 0x8422 sube los juegos de letras a los tres tercios de la pantalla y les pone el color de la fase
+C 0x8425 el dibujo del arma elegida
+C 0x8428 sesenta apagones de pantalla
+C 0x842C apunta los enemigos de la habitacion ya estan puestos
+C 0x8430 se ha quedado sin fuerza
+C 0x8434 si es 0
+C 0x8436 pide una melodia
+C 0x8439 vacia la lista de sprites y las banderas de los grupos
+C 0x843C color de la ropa
+C 0x843F apunta color del chico
+C 0x8442 los tres sprites del chico y sus dibujos
+C 0x8445 los tres sprites del chico y sus dibujos
+C 0x8454 de donde
+C 0x8457 de donde
+C 0x845A a donde
+C 0x845D a donde
+C 0x8460 32 bytes
+C 0x8463 BC bytes de HL 
+C 0x846E 3 veces
+C 0x8472 549.3 ms
+C 0x8475 cuenta HL hacia atras
+C 0x8478 2 veces
+C 0x847B 3 veces
+C 0x847D quita la interrupcion del juego
+C 0x848B VRAM: fila 0, columna 0
+C 0x8492 VRAM: el dibujo de la letra 0x04, tercio 1
+C 0x8497 lee la VRAM
+C 0x849E 24 veces
+C 0x84A0 otra vuelta
+C 0x84A3 escribe en la VRAM
+C 0x84B2 24 veces
+C 0x84B7 4.2 ms
+C 0x84BA cuenta HL hacia atras
+C 0x84BD espacio o boton 1
+C 0x84C1 suelto
+C 0x84C3 cursores o mando 1: la direccion mas alta de las dos
+C 0x84CB 256 veces
+C 0x84D1 apunta se ha quedado sin fuerza
+C 0x84D6 suma A 
+C 0x84D9 melodia 5: la casa
+C 0x84DB pide una melodia
+C 0x84DF apunta los puntos, cifras altas
+C 0x84E2 apunta los puntos, cifras de en medio
+C 0x84E5 apunta los puntos, cifras bajas
+C 0x84E8 0 puntos
+C 0x84EB suma HL puntos
+C 0x84F1 VRAM: fila 1, columna 9
+C 0x84F4 8 bytes
+C 0x84F7 BC bytes de HL 
+C 0x84FC 549.3 ms
+C 0x84FF cuenta HL hacia atras
+C 0x8502 5 veces
+C 0x8504 la copia de la pantalla
+C 0x88A9 quita los ganchos
+C 0x88AE apunta fin de la escena, o ha tocado a Jimmy
+C 0x88B1 la melodia de la presentacion
+C 0x88B4 apaga la pantalla
+C 0x88B7 los dibujos y los colores del titulo
+C 0x88BA tres sprites de la presentacion
+C 0x88C3 enciende la pantalla
+C 0x88C6 el que cruza la pantalla andando y se lleva a Jimmy
+C 0x88C9 fin de la escena, o ha tocado a Jimmy
+C 0x88CD si es 0
+C 0x88D1 apunta fin de la escena, o ha tocado a Jimmy
+C 0x88D4 silencio
+C 0x88D8 quita los ganchos
+C 0x88DD apunta fin de la escena, o ha tocado a Jimmy
+C 0x88E0 apunta pausa del rotulo
+C 0x88E3 apunta letras que faltan del rotulo
+C 0x88E9 apunta por donde van los rotulos
+C 0x88EC la del final
+C 0x88EF apaga la pantalla
+C 0x88F2 0xD0 en toda la tabla
+C 0x88F5 los dibujos y los colores del titulo
+C 0x88F8 limpia la pantalla del final
+C 0x88FB enciende la pantalla
+C 0x8902 fin de la escena, o ha tocado a Jimmy
+C 0x8906 si es 0
+C 0x8908 quita los ganchos
+C 0x890E 549.3 ms
+C 0x8911 cuenta HL hacia atras
+C 0x8914 10 veces
+C 0x8916 silencio
+C 0x891A quita los ganchos
+C 0x891D apaga la pantalla
+C 0x8920 0xD0 en toda la tabla
+C 0x8925 VRAM: fila 0, columna 0
+C 0x8928 768 bytes
+C 0x892B rellena la VRAM
+C 0x8931 VRAM: fila 11, columna 11
+C 0x8937 escribe en la VRAM
+C 0x893C 9 veces
+C 0x893E enciende la pantalla
+C 0x8943 un rato mirando el disparo
+C 0x8946 fin de la escena, o ha tocado a Jimmy
+C 0x894A si no es 0
+C 0x894D 100 veces
+C 0x894F silencio
+C 0x895D quita los ganchos
+C 0x8966 (contador del saludo del final)
+C 0x8979 engancha la interrupcion del final
+C 0x8982 espacio o boton 1
+C 0x8992 apunta fin de la escena, o ha tocado a Jimmy
+C 0x8998 melodia 1: la presentacion
+C 0x899A pide una melodia
+C 0x899E melodia 4: el final
+C 0x89A0 pide una melodia
+C 0x89A4 calla
+C 0x89A6 pide una melodia
+C 0x89B7 el byte de 
+C 0x89BB escribe en la VRAM
+C 0x89C6 3 veces
+C 0x89D5 el byte de 
+C 0x89D9 escribe en la VRAM
+C 0x89E4 3 veces
+C 0x89F1 el byte de 
+C 0x89F5 escribe en la VRAM
+C 0x8A03 VRAM: el dibujo de sprite 0x00
+C 0x8A06 96 bytes
+C 0x8A09 BC bytes de HL 
+C 0x8A0C quita los ganchos
+C 0x8A10 fin de la escena, o ha tocado a Jimmy
+C 0x8A14 si no es 0
+C 0x8A19 si es 0
+C 0x8A1C apunta pausa del rotulo
+C 0x8A24 por donde van los rotulos
+C 0x8A2A letras que faltan del rotulo
+C 0x8A33 pasa a la linea siguiente
+C 0x8A36 donde va la letra
+C 0x8A3C letras que faltan del rotulo
+C 0x8A40 apunta letras que faltan del rotulo
+C 0x8A49 el byte de 
+C 0x8A55 el byte de 
+C 0x8A59 escribe en la VRAM
+C 0x8A69 VRAM: fila 0, columna 0
+C 0x8A6C 320 bytes
+C 0x8A6F rellena la VRAM
+C 0x8A74 VRAM: fila 10, columna 0
+C 0x8A77 448 bytes
+C 0x8A7A rellena la VRAM
+C 0x8A7E VRAM: el sprite 0
+C 0x8A81 1280 bytes
+C 0x8A86 escribe en la VRAM
+C 0x8A99 el byte de 
+C 0x8AA4 apunta por donde van los rotulos
+C 0x8AAA el byte de 
+C 0x8AB3 apunta pausa del rotulo
+C 0x8ABD apunta fin de la escena, o ha tocado a Jimmy
+C 0x8AC5 el byte de 
+C 0x8AC9 apunta letras que faltan del rotulo
+C 0x8AD7 el byte de 
+C 0x8AE8 el byte de 
+C 0x8AF6 letras que faltan del rotulo
+C 0x8B01 apunta filas del recorte
+C 0x8B07 apunta por donde va el monstruo
+C 0x8B0C apunta su paso
+C 0x8B0F (lo que hay debajo del monstruo)
+C 0x8B12 guarda lo que hay debajo
+C 0x8B1C fin de la escena, o ha tocado a Jimmy
+C 0x8B20 si no es 0
+C 0x8B22 por donde va el monstruo
+C 0x8B25 (lo que hay debajo del monstruo)
+C 0x8B2B (por donde va el monstruo)
+C 0x8B2F por donde va el monstruo
+C 0x8B34 por donde va el monstruo distinto de 80
+C 0x8B36 borra a Jimmy del suelo cuando lo cogen
+C 0x8B39 por donde va el monstruo
+C 0x8B3C (lo que hay debajo del monstruo)
+C 0x8B3F guarda lo que hay debajo
+C 0x8B42 por donde va el monstruo
+C 0x8B45 uno de sus tres dibujos
+C 0x8B48 los lleva con el monstruo
+C 0x8B4B su paso
+C 0x8B51 apunta su paso
+C 0x8B55 28 veces
+C 0x8B5B contador del saludo del final
+C 0x8B68 apunta filas del recorte
+C 0x8B6E un recorte de letras en la pantalla
+C 0x8B72 su paso
+C 0x8B76 si es 0
+C 0x8B8D filas del recorte
+C 0x8B92 columnas del recorte
+C 0x8B9F el byte de 
+C 0x8BA3 escribe en la VRAM
+C 0x8BAA columnas del recorte
+C 0x8BB7 filas del recorte
+C 0x8BBC columnas del recorte
+C 0x8BC0 lee la VRAM
+C 0x8BC8 columnas del recorte
+C 0x8BD7 VRAM: fila 21, columna 16
+C 0x8BDC escribe en la VRAM
+C 0x8BE0 3 veces
+C 0x8BE2 VRAM: fila 22, columna 16
+C 0x8BE7 escribe en la VRAM
+C 0x8BEB 3 veces
+C 0x8BF0 VRAM: el sprite 0
+C 0x8BF5 escribe en la VRAM
+C 0x8BFC 3 veces
+C 0x8C00 VRAM: el sprite 0
+C 0x8C05 escribe en la VRAM
+C 0x8C0E 3 veces
+C 0x8C12 VRAM: el sprite 0
+C 0x8C15 escribe en la VRAM
+C 0x8C1A VRAM: el sprite 1
+C 0x8C1D escribe en la VRAM
+C 0x8C22 VRAM: el sprite 2
+C 0x8C25 escribe en la VRAM
+C 0x8C29 por donde va el monstruo
+C 0x8C2E por donde va el monstruo, 80 o mas
+C 0x8C2F su paso
+C 0x8C34 su paso = 1
+C 0x8C40 VRAM: el sprite 0
+C 0x8C45 escribe en la VRAM
+C 0x8C4C 3 veces
+C 0x8C4E por donde va el monstruo
+C 0x8C56 VRAM: el sprite 0
+C 0x8C5B escribe en la VRAM
+C 0x8C62 3 veces
+C 0x8C6A apunta gancho H.KEYI
+C 0x8C70 apunta a donde salta el gancho
+C 0x8C7A apunta gancho H.KEYI
+C 0x8C80 pide una melodia
+C 0x8C83 quita la interrupcion del juego
+C 0x8C8B el byte de 
+C 0x8C90 el byte de 
+C 0x8C97 la habitacion
+C 0x8C9D 16 veces
+C 0x8CA2 la habitacion, byte alto
+C 0x8CAD el marco y el fondo negro
+C 0x8CB0 las 144 letras del cartel
+C 0x8CB4 el byte de 
+C 0x8CB9 el byte de 
+C 0x8CC0 el byte de 
+C 0x8CC5 las bolas de cristal recogidas
+C 0x8CCB el martillo
+C 0x8CCF el byte de 
+C 0x8CD4 el byte de 
+C 0x8CD9 el byte de 
+C 0x8CDE el byte de 
+C 0x8CE6 el byte de 
+C 0x8CF8 VRAM: el dibujo de la letra 0x04, tercio 1
+C 0x8D00 escribe en la VRAM
+C 0x8D0F el efecto A 
+C 0x8D14 67.0 ms
+C 0x8D17 cuenta HL hacia atras
+C 0x8D2F suelto
+C 0x8D31 el marco y el fondo negro
+C 0x8D34 vuelve a poner las de la habitacion
+C 0x8D37 1 de noche, 3 acaba de encender la lampara
+C 0x8D3C 1 de noche, 3 acaba de encender la lampara = 1
+C 0x8D3F la copia de la pantalla
+C 0x8D42 el dibujo del arma elegida
+C 0x8D45 engancha la interrupcion del juego
+C 0x8D4C otra vuelta
+C 0x8D52 bolas de cristal
+C 0x8D5A VRAM: el dibujo de la letra 0x08, tercio 1
+C 0x8D66 escribe en la VRAM
+C 0x8D6C escribe en la VRAM
+C 0x8D6F VRAM: el dibujo de la letra 0x03, tercio 1
+C 0x8D73 Y = 0xD1: fuera de la pantalla
+C 0x8D75 escribe en la VRAM
+C 0x8D7B escribe en la VRAM
+C 0x8D81 escribe en la VRAM
+C 0x8D87 escribe en la VRAM
+C 0x8D92 6 veces
+C 0x8D99 el byte de 
+C 0x8D9F escribe en la VRAM
+C 0x8DA3 VRAM: el dibujo de la letra 0x00, tercio 2
+C 0x8DA7 escribe en la VRAM
+C 0x8DB3 VRAM: fila 0, columna 1
+C 0x8DBE escribe en la VRAM
+C 0x8DD3 escribe en la VRAM
+C 0x8DD7 22 veces
+C 0x8DDB escribe en la VRAM
+C 0x8DE4 16 veces
+C 0x8DEA 1152 bytes
+C 0x8DF0 BC bytes de la pagina 0 a dos tercios de la VRAM
+C 0x8DF6 1152 bytes
+C 0x8DFC BC bytes de la pagina 0 a dos tercios de la VRAM
+C 0x8E00 (el paso de andar (0 a 3))
+C 0x8E03 VRAM: el color de la letra 0x00, tercio 1
+C 0x8E06 2048 bytes
+C 0x8E09 BC bytes de HL 
+C 0x8E0C (el paso de andar (0 a 3))
+C 0x8E0F VRAM: el color de la letra 0x00, tercio 2
+C 0x8E12 2048 bytes
+C 0x8E15 BC bytes de HL 
+C 0x8E1B VRAM: el dibujo de la letra 0x00, tercio 1
+C 0x8E1E 2048 bytes
+C 0x8E21 BC bytes de HL 
+C 0x8E27 VRAM: el dibujo de la letra 0x00, tercio 2
+C 0x8E2A 2048 bytes
+C 0x8E2D BC bytes de HL 
+C 0x8E30 quita la interrupcion del juego
+C 0x8E33 VRAM: el color de la letra 0x00, tercio 1
+C 0x8E36 4096 bytes
+C 0x8E39 lee la VRAM
+C 0x8E42 color del suelo; 0 = jardin
+C 0x8E4C escribe en la VRAM
+C 0x8E57 VRAM: fila 3, columna 12
+C 0x8E5C escribe en la VRAM
+C 0x8E5F VRAM: fila 4, columna 12
+C 0x8E64 escribe en la VRAM
+C 0x8E67 VRAM: fila 3, columna 13
+C 0x8E6C escribe en la VRAM
+C 0x8E6F VRAM: fila 4, columna 13
+C 0x8E74 escribe en la VRAM
+C 0x4010 mientras se toca la memoria, sin interrupciones
+C 0x4011 la pila, debajo de las variables de la BIOS
+C 0x4015 sin trampa de invulnerable
+C 0x4018 sin trampa de no morir
+C 0x401B el TOP a cero
+C 0x4025 las ranuras de cada pagina
+C 0x4028 la pagina 1 esta en los bits 2 y 3
+C 0x402A solo dos bits
+C 0x402F la tabla de ranuras ampliadas de la BIOS
+C 0x4035 el bit 7 dice si esta ampliada
+C 0x403A salta las cuatro entradas
+C 0x403E la subranura de cada pagina
+C 0x4041 los bits de la pagina 1
+C 0x404A la pagina 2
+C 0x4249 la habitacion y sus vecinas
+C 0x424C la ventana de 24 x 24
+C 0x4250 24 filas
+C 0x4255 a partir de la segunda columna de la pantalla
+C 0x4259 24 letras
+C 0x425E una fila
+C 0x4261 la fila siguiente de la pantalla
+C 0x4267 76 letras por fila de la rejilla
+C 0x426E a la VRAM
+C 0x427B la de arriba
+C 0x4284 la de la izquierda
+C 0x428D la de la derecha
+C 0x42A8 desde donde se lee
+C 0x42AB y donde empezo
+C 0x42B2 donde se pinta
+C 0x42B5 y donde empezo
+C 0x42B8 siete filas de bloques
+C 0x42BB siete bloques por fila
+C 0x42BE el bloque siguiente del mapa
+C 0x42C8 por 16: cada bloque son 16 letras
+C 0x42DF cuatro filas
+C 0x42E2 cuatro letras
+C 0x42E8 76 menos las cuatro: la fila de abajo
+C 0x42F8 cuatro columnas a la derecha
+C 0x430C tres filas de letras mas abajo: cuatro bloques
+C 0x4316 49 bloques por fila, menos siete
+C 0x4326 ficha siguiente
+C 0x432E 0xFF cierra la tabla
+C 0x4336 es de esta habitacion? (byte bajo)
+C 0x433F byte alto
+C 0x4345 las letras de los objetos
+C 0x434B el objeto
+C 0x4350 el principio de esta habitacion en la rejilla
+C 0x4360 dos letras
+C 0x436B 0: no se toca
+C 0x4381 las letras de los bloques
+C 0x438C por 16
+C 0x4399 cuatro filas
+C 0x43AE ya estan puestos
+C 0x43B3 los da por puestos
+C 0x43B7 los 28 sprites de enemigos
+C 0x43C1 a cada uno su plano
+C 0x43D5 se acabo la tabla
+C 0x43DB es de esta habitacion? (byte bajo)
+C 0x43E2 byte alto
+C 0x43EA el numero de grupo
+C 0x43F5 su bandera, encendida
+C 0x43FF cuatro bytes de puntero por grupo
+C 0x4412 el grupo se acuerda de donde estan los suyos
+C 0x4418 cuantos sprites
+C 0x441B detras del plano
+C 0x4428 el 0xD0 que cierra
+C 0x442B ahora la lista acaba ahi
+C 0x4433 el origen de los dibujos
+C 0x4439 su sitio en la VRAM
+C 0x443F cuantos bytes
+C 0x4445 a la VRAM
+C 0x444D las banderas, por parejas
+C 0x4455 quince parejas
+C 0x4457 hay un grupo impar?
+C 0x445E mueve el par de su clase
+C 0x4462 y con los sprites del impar
+C 0x44D0 la lista de sprites, en blanco
+C 0x44DB 0xD0: no se pinta nada detras
+C 0x485E todas las variables
+C 0x486B la copia de la pantalla, en blanco
+C 0x4874 0x40, la letra vacia
+C 0x487B los valores de fabrica
+C 0x4886 la tabla de objetos
+C 0x4890 de la pagina 0
+C 0x4896 175 bytes
+C 0x48D2 la fuerza de salida
+C 0x4940 cada direccion con su paso
+C 0x4951 el paso de arriba
+C 0x4959 una fila de letras arriba
+C 0x495C una fila de habitaciones arriba
+C 0x4961 el de abajo
+C 0x4969 una fila abajo
+C 0x4971 el de la izquierda
+C 0x4979 una letra a la izquierda
+C 0x4981 el de la derecha
+C 0x4989 una letra a la derecha
+C 0x49AC corre la ventana una letra
+C 0x49C3 24 letras: ya es la otra habitacion
+C 0x49CD fuera los enemigos de antes
+C 0x49D7 la ventana, otra vez en su sitio
+C 0x49EF la habitacion de Big Ben tiene su musica
+C 0x4A02 una fila arriba
+C 0x4A05 una habitacion arriba
+C 0x4A27 una habitacion entera?
+C 0x4A2B los disparos y los soldados bajan con el suelo
+C 0x4A3C cerca del borde de abajo
+C 0x4A40 fuera de la pantalla
+C 0x4A44 ocho puntos mas abajo
+C 0x4A59 la ventana vuelve 24 filas abajo
+C 0x4A6B monta la siguiente, sin parar
+C 0x4AD1 el papel
+C 0x4AD7 si es 0, el color de la fase
+C 0x4B2A por 32 letras cada fila
+C 0x4B3E mas la columna
+C 0x4B4D se mezcla con lo anterior
+C 0x4B59 plano 0
+C 0x4B62 el dibujo 0
+C 0x4B67 plano 1
+C 0x4B75 plano 2
+C 0x4B89 el pelo y los pies
+C 0x4B8F la piel
+C 0x4B98 la ropa
+C 0x4BA2 Y
+C 0x4BA9 X
+C 0x4BB0 el numero de dibujo
+C 0x4BB7 el color
+C 0x4BC4 los dibujos del chico
+C 0x4BCA por ocho
+C 0x4BCE un sprite de 16 x 16
+C 0x4BDA sin arma: tal cual
+C 0x4BE2 con la bomba tambien
+C 0x4BE9 y con la lampara
+C 0x4C01 el pelo y los pies, a la RAM
+C 0x4C0C que brazo le toca
+C 0x4C1B el revolver
+C 0x4C22 el arma 4
+C 0x4C29 las bengalas
+C 0x4C2C uno por direccion
+C 0x4C38 32 bytes cada uno
+C 0x4C49 mezcla los dos dibujos
+C 0x4C52 a la VRAM
+C 0x4C62 estado del VDP
+C 0x4C65 hay un quinto sprite en alguna linea?
+C 0x4C73 cual
+C 0x4C78 el chico y el arma no se tocan
+C 0x4C80 cada cuatro cuadros empieza el turno
+C 0x4C8C el plano 3 esta dado?
+C 0x4C9B el que se queda sin pintar
+C 0x4CBF le da el plano 3
+C 0x4CD2 la tabla de sprites
+C 0x4CDA cuatro bytes por plano
+C 0x4CFA si los enemigos estan parados, el reloj tambien
+C 0x4D03 60 interrupciones: un minuto
+C 0x4D12 la musica
+C 0x4D15 tira la vuelta de la BIOS y recupera los registros
+C 0x4D39 la direccion de la VRAM
+C 0x4D44 los registros no caben: usa los otros
+C 0x4D55 ahora el cartucho ocupa las cuatro paginas
+C 0x4D6F y ahora todo como estaba
+C 0x4D8E 0xD0: ni un sprite mas
+C 0x4D9C la tabla, desde la melodia 1
+C 0x4DA5 ocho bytes cada una
+C 0x4DA9 que voces
+C 0x4DC9 enciende
+C 0x4DFA todas las variables a cero
+C 0x4E07 mezclador
+C 0x4E0E los tres canales apagados
+C 0x4E18 volumen A
+C 0x4E1D B
+C 0x4E21 C
+C 0x4E25 el gancho del reloj
+C 0x4E2C un `jp`
+C 0x4E3F voces que ya sonaban
+C 0x4E51 el mezclador
+C 0x4E65 si su bit esta puesto
+C 0x4E82 el periodo, a cero
+C 0x4E8E con envolvente
+C 0x4E9A la pila de repeticiones, ocho bytes detras
+C 0x4EA0 empieza ya
+C 0x4EA4 sin transporte
+C 0x4EA8 60 cuadros la nota
+C 0x4EBE quita sus bits
+C 0x4EC4 volumen A
+C 0x4ECD B
+C 0x4ED3 C
+C 0x4EE1 registros de la voz A
+C 0x4EED registros de la voz B
+C 0x4EFC suena?
+C 0x4F01 todavia dura la nota
+C 0x4F11 la orden siguiente
+C 0x4F14 menos de 0x60: una nota
+C 0x4F19 menos de 0x70: el volumen
+C 0x4F1E menos de 0x80: la forma
+C 0x4F23 0x80: silencio
+C 0x4F2D 0x81 y 0x83
+C 0x4F30 0x84
+C 0x4F3A 0x8B
+C 0x4F3D 0x8C
+C 0x4F40 lo demas: el final
+C 0x4F51 volumen a cero
+C 0x4F5D apaga su bit
+C 0x4F6D mas el transporte
+C 0x4F70 a periodo
+C 0x4F86 la duracion, entre dos por cada vez
+C 0x4FAC 0x60 a 0x6F -> 0x00 a 0x0F, en el volumen
+C 0x4FE2 0x70 a 0x7F -> registro 13
+C 0x4FED volumen por envolvente
+C 0x5007 0 = para siempre
+C 0x500C apila donde empieza y cuantas veces
+C 0x502D cuantas faltan
+C 0x502F acabadas: a otra cosa
+C 0x5034 0xFF: para siempre
+C 0x5038 vuelve al principio
+C 0x5051 doce notas por octava
+C 0x5054 resta octavas
+C 0x505C la nota dentro de la octava
+C 0x506E un periodo mitad por octava
+C 0x507A redondea
+C 0x50D2 sobre la telarana, un paso de cada cuatro
+C 0x50E8 nadie toca el mando?
+C 0x50EB la pausa que iguala el ritmo
+C 0x50F5 ocho bytes por direccion
+C 0x5107 si no miraba ya hacia ahi, solo gira
+C 0x5117 choca, o cambia de habitacion
+C 0x511A a los tres sprites
+C 0x513F cuatro pasos
+C 0x5151 cambia de pie
+C 0x5158 el otro dibujo
+C 0x516C esta en la habitacion del espejo?
+C 0x517A a la altura del espejo
+C 0x5180 y pegado a el
+C 0x5199 teclado
+C 0x519E mando 1
+C 0x51A4 vale el mayor
+C 0x51AC espacio
+C 0x51B1 boton 1
+C 0x51B7 vale el mayor
+C 0x51C5 deja pasar un cuadro
+C 0x51CB diez puntos secretos
+C 0x51EA diez puntos
+C 0x51F7 es esta habitacion?
+C 0x520E quien tiene que tocarlo
+C 0x5214 el arma
+C 0x5219 el chico
+C 0x521D a ocho puntos de precision
+C 0x522A ya encontrado?
+C 0x5231 apuntado
+C 0x5234 como si fuera el suceso 0
+C 0x526C seis bytes por ficha
+C 0x5280 es esta habitacion?
+C 0x5294 el suceso
+C 0x52A0 vale
+C 0x52A3 y el del otro grupo de su clase
+C 0x52A8 la ficha, en IY
+C 0x52B0 busca al grupo en la tabla de enemigos
+C 0x52D7 las cerezas no lo quitan: el grupo volvera
+C 0x52DE busca un hueco en la tabla de objetos
+C 0x5302 el grupo no vuelve a salir
+C 0x5337 la habitacion del centro
+C 0x5341 que objeto
+C 0x5349 donde
+C 0x5359 lo ensena
+C 0x538C 0: calla
+C 0x53C9 un `jp`
+C 0x53D9 un `ret`
+C 0x53F1 las ranuras del juego
+C 0x5400 las del cartucho
+C 0x540C el byte
+C 0x540D y vuelve
+C 0x541F parados?
+C 0x542B una pareja de banderas por clase
+C 0x54D0 la primera vez, las velocidades
+C 0x54FA arriba, rebota
+C 0x54FF abajo, rebota
+C 0x550A el paso de lado: -2, -1, 1 o 2
+C 0x5517 aletea cada ocho pasos
+C 0x553F la primera vez, las direcciones
+C 0x555D el contador del dibujo
+C 0x556D lo que anda, Y
+C 0x5573 lo que anda, X
+C 0x557B a donde mira
+C 0x558F la punta del morro
+C 0x5596 la punta del morro
+C 0x55B1 la otra esquina
+C 0x55E1 la otra esquina
+C 0x55F7 otra direccion al azar
+C 0x55FD su dibujo
+C 0x560D y sus pasos
+C 0x5623 anda
+C 0x5641 mueve las patas
+C 0x5671 la aguanta: 15 golpes de 1
+C 0x5679 solo se mueve una de cada dos vueltas
+C 0x5686 cada siete, otro dibujo
+C 0x56B7 un punto hacia el chico
+C 0x56CE que lejos esta
+C 0x56E3 a menos de 32 puntos se ve
+C 0x5733 la primera vez
+C 0x5744 50 golpes de 1
+C 0x5753 un seno y un coseno con sumas y restas: da vueltas en circulo
+C 0x5776 el centro, X
+C 0x5781 el centro, Y
+C 0x578D aletea
+C 0x57AE una de cada 64 vueltas suelta un murcielago
+C 0x57B5 busca uno libre
+C 0x57C5 sale de donde esta el
+C 0x57F6 arriba
+C 0x57FB abajo
+C 0x5806 izquierda
+C 0x580B derecha
+C 0x5810 avanza
+C 0x583A otra de las dieciseis direcciones
+C 0x5880 la primera vez
+C 0x5891 15 golpes de 1
+C 0x589D la altura
+C 0x58A0 la velocidad
+C 0x58B2 pasado el centro, frena
+C 0x58BA el paso de lado
+C 0x58D0 cada ocho puntos, otro dibujo
+C 0x58F0 quedan tijeras en el aire?
+C 0x5908 en linea con el chico, a cuatro puntos
+C 0x5929 hacia el
+C 0x595B hacia el
+C 0x5993 de vez en cuando, el abanico
+C 0x5A0A al pasar el centro cambia el signo
+C 0x5A16 rebota en la pared
+C 0x5A5F la primera vez
+C 0x5A70 15 golpes de 1
+C 0x5ADB en linea con el chico, a cuatro puntos
+C 0x5B57 gira al volar
+C 0x5B66 ya vuelve?
+C 0x5B70 ha llegado a su mano?
+C 0x5C10 hacia el que la tiro
+C 0x5C6E 40 golpes de 1
+C 0x5C73 colea cada ocho vueltas
+C 0x5CB4 10 golpes de 1 cada uno
+C 0x5CCA cuatro
+C 0x5CCD se acabo el paseo?
+C 0x5CD3 a donde va
+C 0x5CE2 las cuatro esquinas tienen que ser suelo libre
+C 0x5D33 anda
+C 0x5D74 otra direccion al azar
+C 0x5D8A y cuanto tiempo: de 16 a 79 vueltas
+C 0x5DAE da la vuelta
+C 0x5DE1 8 golpes de 1
+C 0x5DF1 una de cada dos vueltas
+C 0x5DFC a por el chico
+C 0x5E02 o de vuelta al centro
+C 0x5E3C mueve las patas
+C 0x5E55 ha llegado?
+C 0x5E63 da la vuelta
+C 0x5E87 no hay mano
+C 0x5E87 agarrada, o con las gafas, se ve
+C 0x5EA1 hacia el chico
+C 0x5EBF al lado derecho del chico
+C 0x5F09 cuatro soldados
+C 0x5F0E hay hueco?
+C 0x5F1A uno de cada 128
+C 0x5F1F arriba tiene que haber suelo
+C 0x5F2F entra por arriba, en el centro
+C 0x5F4A por abajo se va
+C 0x5F7D mueve los pies
+C 0x5FAB las cuatro esquinas, en el suelo
+C 0x5FE5 la otra direccion
+C 0x6000 a veces baja un punto
+C 0x603F tres puntos hacia abajo
+C 0x6059 choca con las piedras
+C 0x607A el soldado dispara desde donde esta
+C 0x60CF 100 golpes de 1
+C 0x60DC andando no se le ve
+C 0x60F2 con las gafas, si
+C 0x6144 las cuatro esquinas, primero en Y
+C 0x617C y luego en X
+C 0x61BF se acabo el paseo?
+C 0x61C6 se para, o vuelve a andar
+C 0x61D6 parado 40 vueltas
+C 0x61DA y se le ve
+C 0x61EC la mano ya esta fuera?
+C 0x61F0 lanza la mano
+C 0x61FC 8 golpes de 1
+C 0x6202 a donde y cuanto tiempo, al azar
+C 0x628C 150 golpes de 1
+C 0x6295 cual de los cuatro es el de verdad
+C 0x629A con las gafas, se le ve la ropa de otro color
+C 0x62C3 cuatro
+C 0x62C6 su sitio en la vuelta
+C 0x62D0 los tres sprites a la vez
+C 0x62FD ya ha tirado?
+C 0x6303 en linea con el chico
+C 0x633C cincuenta pasos cada lado
+C 0x634E la vuelta entera: otra vez al principio
+C 0x637D cuatro bolas de fuego
+C 0x63CB hacia el
+C 0x63DE hacia el
+C 0x6441 200 golpes de 1
+C 0x6446 elige al de verdad
+C 0x645A su tiempo
+C 0x645D se le acabo
+C 0x6466 a por el chico
+C 0x646C o de vuelta a su esquina
+C 0x651A vuelve, o le toca al siguiente
+C 0x652E seis bytes de variables
+C 0x6532 y cuatro sprites
+C 0x6537 era el cuarto?
+C 0x6580 el de antes, rojo oscuro como los demas
+C 0x659B el azar
+C 0x65A7 sin las gafas, todos iguales
+C 0x65DE 250 golpes de 1
+C 0x65EB cambia de rumbo?
+C 0x65FB los ocho sprites
+C 0x660B a un lado o al otro, al azar
+C 0x6636 mueve los brazos
+C 0x6641 los topes
+C 0x6652 cuatro disparos
+C 0x6665 sale otra vez de su pecho
+C 0x66D6 una de cada ocho vueltas
+C 0x66F7 ya esta?
+C 0x66FD parpadea 51 vueltas
+C 0x6737 sin fase, cuenta como la 1
+C 0x673D diez por fase
+C 0x6747 cuantos disparos
+C 0x6763 se ha roto?
+C 0x67AC a la izquierda o a la derecha, segun donde esta el chico
+C 0x67C3 una de seis direcciones
+C 0x6840 la tabla, menos una entrada: las direcciones van de 1 a 8
+C 0x685E la letra del paso a la derecha
+C 0x6895 la letra del paso de arriba
+C 0x68D3 justo debajo del tunel
+C 0x68E0 en el jardin, de la mitad para arriba el que se mueve es el suelo
+C 0x68EF la letra del paso a la izquierda
+C 0x6926 la letra del paso de abajo
+C 0x6961 en el jardin no se baja del borde
+C 0x696C a la derecha y arriba
+C 0x69AD a la izquierda y arriba
+C 0x69EE a la derecha y abajo
+C 0x6A16 a la izquierda y abajo
+C 0x6A4A acarreo: no se mueve
+C 0x6A59 sin acarreo: se mueve
+C 0x6A64 el segundo punto
+C 0x6A6F es el paso?
+C 0x6A73 cuatro menos: la misma puerta, con cerradura
+C 0x6A7C ya la abrio antes?
+C 0x6A82 una casilla vacia: se acabo la lista
+C 0x6AA6 sin llaves no se pasa
+C 0x6AAA la gasta
+C 0x6AAE y se borra del panel, aunque queden mas
+C 0x6ABA la primera casilla vacia
+C 0x6AED hasta 0xCD, pared y muebles
+C 0x6AF3 0xCE a 0xE6: objetos y telarana
+C 0x6AF9 0xE7 a 0xEF: puertas y pasos
+C 0x6B28 segun la fase
+C 0x6B40 ficha de catorce bytes
+C 0x6B59 la habitacion nueva
+C 0x6B74 la piel
+C 0x6B78 los colores de siempre
+C 0x6B8B cinco vueltas
+C 0x6B8C ocho direcciones
+C 0x6BEF que fases ha pisado
+C 0x6CCE las cuatro esquinas: arriba a la izquierda
+C 0x6CD8 arriba a la derecha
+C 0x6CE2 abajo a la derecha
+C 0x6CEC abajo a la izquierda
+C 0x6CF6 las cuatro: cae
+C 0x6CFA el centro del chico
+C 0x6D01 telarana
+C 0x6D06 nada que coger
+C 0x6D0D cual
+C 0x6D1E de donde quitarlo: una letra a la izquierda o arriba, segun la mitad
+C 0x6EA1 donde esta el chico, en letras
+C 0x6EC3 fila por 76 mas columna
+C 0x6EDA busca su ficha
+C 0x6F21 desde 0xF8 es agujero
+C 0x6F28 hay un arma en el aire?
+C 0x6F3D el cuchillo
+C 0x6F47 la bomba
+C 0x6F5F un paso mas
+C 0x6F6E el revolver solo llega a doce pasos
+C 0x6F73 los bordes
+C 0x6FA2 en el jardin chocan con otras letras
+C 0x6FC3 en la casa, solo con los cuadros y las paredes de arriba
+C 0x6FDE dura cuatro vueltas
+C 0x6FFD la gasta
+C 0x7002 era la ultima: fuera del panel
+C 0x701D la bomba espera 150 vueltas
+C 0x704F 32 bytes por dibujo
+C 0x7065 tres dibujos
+C 0x708E centrada
+C 0x70C0 en la telarana no se dispara
+C 0x70D5 con el boton apretado no sale otra
+C 0x70DC sin arma
+C 0x70E3 en el jardin no hay bombas
+C 0x710F la ficha del arma
+C 0x7117 tres bytes
+C 0x7167 por la direccion
+C 0x7189 un dibujo por direccion
+C 0x7191 150 vueltas
+C 0x71BA boton 2 del mando 1
+C 0x71C0 la fila de GRAPH
+C 0x71C5 su bit
+C 0x71E1 nueve a probar
+C 0x71E8 pasada la 8, a la 0
+C 0x7202 donde esta su dibujo
+C 0x720F todos los dibujos, como estaban
+C 0x7246 el papel blanco, a verde: esa es la elegida
+C 0x7284 de la 1 a la 4: el nivel
+C 0x72ED los tres tercios
+C 0x7316 papel transparente: el del suelo
+C 0x739F una menos
+C 0x73A9 una vuelta de cada dos, otro color
+C 0x73B7 el chico
+C 0x73BA una pareja de banderas por clase
+C 0x746D el recuadro: 8 de alto
+C 0x7471 y 12 de ancho
+C 0x7477 fuera
+C 0x74A4 queda alguno?
+C 0x74C6 de pie o de lado
+C 0x7E99 ya ha estallado
+C 0x7EA0 no hay arma
+C 0x7EC3 cuatro bytes por arma
+C 0x7EC1 arriba
+C 0x7EC9 izquierda
+C 0x7ECD abajo
+C 0x7ED1 derecha
+C 0x7F0B lo que quita esa arma
+C 0x7F38 invulnerable
+C 0x7F40 la trampa: siempre invulnerable
+C 0x7F5A el recuadro del chico, tres puntos por dentro
+C 0x7F66 y nueve de lado
+C 0x7F74 diez trozos
+C 0x7F7A repartidos al azar alrededor
+C 0x7F95 doce estallidos
+C 0x7FB6 en ASCII
+C 0x7FC6 las centenas
+C 0x7FD0 las decenas
+C 0x7FDC donde va el rotulo, arriba en el panel
+C 0x7DD6 el doble de lejos del golpe
+C 0x7DF7 la esquina de la izquierda abajo
+C 0x7E14 la de la derecha arriba
+C 0x7E2B la de la derecha abajo
+C 0x7E45 ahi se queda
+C 0x7E55 32 vueltas sin dano
+C 0x7E68 no cabe: ocho puntos mas alla, en una direccion al azar
+C 0x801B es un golpe?
+C 0x8028 con la cruz, la mitad
+C 0x802C las centenas
+C 0x8038 las decenas
+C 0x8062 no baja de 0
+C 0x8072 de 1000 para arriba, 999
+C 0x8082 a letra
+C 0x80BF a 0: se acabo
+C 0x80DA las decenas de millar
+C 0x80EC los millares
+C 0x80FB las centenas
+C 0x810D las decenas
+C 0x8166 nuevo TOP
+C 0x81B9 dos cifras por byte
+C 0x81DC 60 minutos, una hora
+C 0x81F0 24 horas, otro dia
+C 0x8244 por diez
+C 0x8251 diez registros
+C 0x8254 R4 el primero
+C 0x8257 los volumenes los lleva la musica
+C 0x8268 principio y final
+C 0x8279 ocho bits por byte
+C 0x8288 el bit de arriba
+C 0x828A al altavoz
+C 0x828E el siguiente
+C 0x8294 seis veces nada: el ritmo de la voz
+C 0x830B las 22
+C 0x830E de noche
+C 0x8317 los sprites, quietos mientras tanto
+C 0x8326 60 veces
+C 0x834C negro sobre negro
+C 0x836F la tinta
+C 0x8371 si era negra
+C 0x8376 amarillo oscuro
+C 0x83FD la lampara la ha pedido
+C 0x8408 las 4
+C 0x844C tres pasos de la caida
+C 0x8480 una columna al azar
+C 0x8487 de 1 a 24
+C 0x849D baja por ella
+C 0x84A2 borra una letra mas
+C 0x84A8 la ultima fila
+C 0x84AB queda algo?
+C 0x84B4 256 intentos
+C 0x84C0 hay que tener el disparo
+C 0x84C6 y arriba a la izquierda
+C 0x84CA no: GAME OVER
+C 0x84CF continua
+C 0x84D4 con 50 de fuerza
+C 0x84DE los puntos, a cero
+C 0x88BD coloca los tres sprites
+C 0x88C0 la pantalla del titulo
+C 0x88E6 el primer rotulo
+C 0x88FE la interrupcion hace el resto
+C 0x8960 el saludo
+C 0x8963 una letra mas
+C 0x896B y suelta la interrupcion entera
+C 0x89AD tres tercios
+C 0x8A15 en pausa?
+C 0x8A20 al acabar la pausa, borra
+C 0x8AAD una pausa?
+C 0x8AB1 240 cuadros
+C 0x8AB7 el final?
+C 0x8ADC 32 letras por linea
+C 0x8AFE cuatro filas y cinco columnas
+C 0x8B04 empieza en la fila 18, columna 28
+C 0x8B15 28 pasos
+C 0x8B18 con el disparo se corta
+C 0x8B28 deja lo que habia
+C 0x8B2E una columna a la izquierda
+C 0x8B32 ya ha llegado a donde Jimmy?
+C 0x8B5E una vez cada 32 cuadros
+C 0x8C86 la tabla de carteles
+C 0x8C89 dieciseis
+C 0x8CA8 treinta y dos detras de la habitacion, su cartel
+C 0x8CEC el dakuten y el circulo van en la fila de arriba
+C 0x8D04 con el disparo se salta
+C 0x8D0B ruido de maquina de escribir
+C 0x8D2B espera el disparo
+C 0x8D3A sigue siendo de noche?
+C 0x8D4F encima del texto
+C 0x8D56 seis sitios
+C 0x8D5F todavia no la tiene
+C 0x8D7F su peana

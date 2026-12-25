@@ -1,0 +1,82 @@
+# direccion	original	espanol	ingles
+0x0F40	STAGE-1 GO! のろわれたやかたへ ようこそ ジミーをかえしてほしければ ひみつのとびらをさがしてみろ PUSH BUTTON	¡Fase 1, adelante! Bienvenido a la mansión maldita. Si quieres que te devolvamos a Jimmy, intenta encontrar la puerta secreta. Pulsa el botón	Stage 1, go! Welcome to the cursed mansion. If you want Jimmy back, try to find the secret door. Push button
+0x0F8F	STAGE-2 GO! ほんとうののろいはこれからだ PUSH BUTTON	¡Fase 2, adelante! La verdadera maldición empieza ahora. Pulsa el botón	Stage 2, go! The real curse starts now. Push button
+0x0FC2	STAGE-3 GO! ひみつのワープホールをつかえ PUSH BUTTON	¡Fase 3, adelante! Usa los agujeros de paso secretos. Pulsa el botón	Stage 3, go! Use the secret warp holes. Push button
+0x0FF2	STAGE-4 GO! すいしょうだまはなにかひかるものに はんのうする PUSH BUTTON	¡Fase 4, adelante! Las bolas de cristal reaccionan ante algo que brilla. Pulsa el botón	Stage 4, go! The crystal balls react to something that shines. Push button
+0x1038	STAGE-5 GO! すでにひみつのとびらをきみはみてきたはずだ PUSH BUTTON	¡Fase 5, adelante! Ya tienes que haber visto la puerta secreta. Pulsa el botón	Stage 5, go! You must have seen the secret door already. Push button
+0x1079	STAGE-6 GO! すいしょうだまをあつめただけではビックベンには あえないだろう PUSH BUTTON	¡Fase 6, adelante! Con reunir las bolas de cristal no te bastará para encontrarte con Big Ben. Pulsa el botón	Stage 6, go! Just gathering the crystal balls won't be enough to meet Big Ben. Push button
+0x10C4	STAGE-7 GO! ジミーはいままでとおりすぎたへやのどこかにいたはずだ ワープをつかいとざされたとびらをさがしだせ! PUSH BUTTON	¡Fase 7, adelante! Jimmy tenía que estar en alguna de las habitaciones por las que ya has pasado. ¡Usa los pasos secretos y encuentra la puerta cerrada! Pulsa el botón	Stage 7, go! Jimmy must have been in one of the rooms you already went through. Use the warps and find the closed door! Push button
+0x112D	STAGE-8 GO! ついになぞはとかれた ビックベンをたおしジミーをすくえ PUSH BUTTON	¡Fase 8, adelante! El misterio se ha resuelto por fin. Vence a Big Ben y salva a Jimmy. Pulsa el botón	Stage 8, go! The mystery is solved at last. Defeat Big Ben and save Jimmy. Push button
+0x117C	STAGE CLEAR このすいしょうだまがなぞをといてくれるだろう PUSH BUTTON	Fase superada. Esta bola de cristal te resolverá el misterio. Pulsa el botón	Stage clear. This crystal ball will solve the mystery for you. Push button
+0x11BD	STAGE CLEAR このハンマーがひみつのとびらをひらくさいごのカギだ PUSH BUTTON	Fase superada. Este martillo es la última llave que abre la puerta secreta. Pulsa el botón	Stage clear. This hammer is the last key that opens the secret door. Push button
+0x11FF	ガバリンのほんたいはこのかがみのむこうがわにいるのろいがつくりだした いじげんにとびこんでジミーをすくえ PUSH BUTTON	El verdadero Gabalin está al otro lado de este espejo. Salta a la otra dimensión que ha creado la maldición y salva a Jimmy. Pulsa el botón	The real Gabalin is on the other side of this mirror. Leap into the other dimension the curse has made and save Jimmy. Push button
+0x41A1	TOP / SCORE / STAGE / POWER / ITEM / TIME	Récord / Puntos / Fase / Fuerza / Objetos / Hora	Top / Score / Stage / Power / Items / Time
+0x852D	CONTINUE	Continuar	Continue
+0x8897	FIGHT!	¡Lucha!	Fight!
+0x8953	GAME OVER	Fin de la partida	Game over
+0x2D00	魔性の館 ガバリン / TOWA / PC / PUSH BUTTON	La mansión embrujada: Gabalin / TOWA / PC / Pulsa el botón	The Haunted Mansion: Gabalin / TOWA / PC / Push button
+0x2895	CONGRATURATIONS !	¡Enhorabuena!	Congratulations!
+0x28AB	CAST	Reparto	Cast
+0x28B4	A HERO	El héroe	A hero
+0x28BD	ROGER COBB	ROGER COBB	ROGER COBB
+0x28CC	A CAPTURED SON	El hijo capturado	A captured son
+0x28DD	JIMMY COBB	JIMMY COBB	JIMMY COBB
+0x28EC	ANIMAL 1	Animal 1	Animal 1
+0x28F7	CHUCHU MOUSE	Ratón Chuchu	Chuchu mouse
+0x2908	ANIMAL 2	Animal 2	Animal 2
+0x2913	FLYING BATT	Murciélago volador	Flying bat
+0x2923	ANIMAL 3	Animal 3	Animal 3
+0x292E	RED SCORPION	Escorpión rojo	Red scorpion
+0x293F	ANIMAL 4	Animal 4	Animal 4
+0x294A	BIG SPIDER	Araña grande	Big spider
+0x2959	GHOST 1	Fantasma 1	Ghost 1
+0x2963	SKELETON HEAD	Calavera	Skeleton head
+0x2975	GHOST 2	Fantasma 2	Ghost 2
+0x297F	AXE BROWNIE	Duende del hacha	Axe brownie
+0x298F	GHOST 3	Fantasma 3	Ghost 3
+0x2999	SISSORS DETHMATE	Compañero mortal de las tijeras	Scissors deathmate
+0x29AE	A PAST GHOST	Un fantasma del pasado	A past ghost
+0x29BD	GHOST VIETCONG	Vietcong fantasma	Ghost Vietcong
+0x29D0	GOBLIN 1	Trasgo 1	Goblin 1
+0x29DB	WALL MARLIN	Pez espada de la pared	Wall marlin
+0x29EB	GOBLIN 2	Trasgo 2	Goblin 2
+0x29F6	SKELETON BATT HELL	Esqueleto murciélago infernal	Skeleton bat hell
+0x2A0D	GOBLIN 3	Trasgo 3	Goblin 3
+0x2A18	DIET DEBLIN	Diet Deblin	Diet Deblin
+0x2A28	GOBLIN 4	Trasgo 4	Goblin 4
+0x2A33	CARRY KIDS	Los que se llevan niños	Carry kids
+0x2A42	GOBLIN 5	Trasgo 5	Goblin 5
+0x2A4D	HUNDRED FACES AITLUM	Aitlum, el de las cien caras	Hundred-faced Aitlum
+0x2A66	AN EVIL SPIRIT	Un espíritu maligno	An evil spirit
+0x2A77	BIG BEN	BIG BEN	BIG BEN
+0x2A83	STAFF	Equipo	Staff
+0x2A8D	PRODUCER	Productor	Producer
+0x2A98	KUNIHIKO KAGAWA	KUNIHIKO KAGAWA	KUNIHIKO KAGAWA
+0x2AAC	GAME DESIGN	Diseño del juego	Game design
+0x2ABA	TAKAYUKI ONODERA	TAKAYUKI ONODERA	TAKAYUKI ONODERA
+0x2ACD	HIKONORI SUZUKI	HIKONORI SUZUKI	HIKONORI SUZUKI
+0x2AE2	DESIGN STAFF	Equipo de diseño	Design staff
+0x2AF1	TAKU SATOH	TAKU SATOH	TAKU SATOH
+0x2B00	SOUND ENGINEER	Ingeniero de sonido	Sound engineer
+0x2B11	MASATAKA OZAKI	MASATAKA OZAKI	MASATAKA OZAKI
+0x2B24	CHIFF PROGRAMMER	Programador jefe	Chief programmer
+0x2B37	HIKONORI SUZUKI	HIKONORI SUZUKI	HIKONORI SUZUKI
+0x2B4B	PROGRAMMER	Programadores	Programmer
+0x2B58	YOSHIAKI SAKAGUCHI	YOSHIAKI SAKAGUCHI	YOSHIAKI SAKAGUCHI
+0x2B6D	MASATAKA OZAKI	MASATAKA OZAKI	MASATAKA OZAKI
+0x2B80	ANNOUNCER	Voz	Announcer
+0x2B8C	NORIKO OKUMURA	NORIKO OKUMURA	NORIKO OKUMURA
+0x2B9F	WORKING DEBUGER	Pruebas	Working debugger
+0x2BB1	TADASHI WATANABE	TADASHI WATANABE	TADASHI WATANABE
+0x2BC6	WORKING DATA MAN	Datos	Working data man
+0x2BD9	TAKA IWAMOTO	TAKA IWAMOTO	TAKA IWAMOTO
+0x2BE8	RUMIKO TAKAYASU	RUMIKO TAKAYASU	RUMIKO TAKAYASU
+0x2BFC	SPECIAL THANKS TO	Agradecimientos	Special thanks to
+0x2C10	HIRONOBU SUZUKI	HIRONOBU SUZUKI	HIRONOBU SUZUKI
+0x2C23	TAKASHI MATSUURA	TAKASHI MATSUURA	TAKASHI MATSUURA
+0x2C36	FM-7 PC-8801 NICE	FM-7 PC-8801 NICE	FM-7 PC-8801 NICE
+0x2C4A	SYNTAX ERROR	Syntax Error (el error de sintaxis del BASIC)	Syntax Error (BASIC's own error message)
+0x2C5B	PRESENTED BY	Presentado por	Presented by
+0x2C6A	PONY INCORPORATION	PONY INCORPORATION	PONY INCORPORATION
+0x2C81	©1987 PONY INC.	©1987 PONY INC.	©1987 PONY INC.
+0x2C95	THE END	Fin	The end
